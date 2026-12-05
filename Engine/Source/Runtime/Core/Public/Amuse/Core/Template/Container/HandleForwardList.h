@@ -94,6 +94,9 @@ namespace Amuse {
 
         private:
             using HandleBase::pParent;
+#if defined(_MSC_VER)
+#pragma warning(suppress: 4324) // T の配置に必要な整列によるパディング
+#endif
             alignas(alignof(T)) byte instance[sizeof(T)];
         };
 

@@ -47,9 +47,10 @@ namespace Amuse {
                 {
                     const MeshUnitKey& key = command.proxy->key;
                     auto& unit = m_units[key];
+                    AMUSE_ASSERT_EXPR(!unit.proxies.empty());
 
                     auto i = command.proxy->uindex;
-                    auto j = unit.proxies.size();
+                    auto j = unit.proxies.size() - 1;
 
                     unit.proxies.at(j)->gindex = unit.proxies.at(i)->gindex;
                     unit.proxies.at(j)->uindex = unit.proxies.at(i)->uindex;
@@ -62,8 +63,10 @@ namespace Amuse {
                 // やっていることはECSなのだから自前でスワップを書いているのもばからしい
                 // どうせColorとかインスタンスごとに持たせる情報は増える
                 {
+                    AMUSE_ASSERT_EXPR(!m_proxies.empty());
+
                     auto i = command.proxy->gindex;
-                    auto j = m_proxies.size();
+                    auto j = m_proxies.size() - 1;
                     m_proxies.at(j)->gindex = m_proxies.at(i)->gindex;
                     m_matrices.at(j) = m_matrices.at(i);
                     m_bounds.at(j) = m_bounds.at(i);
@@ -74,13 +77,16 @@ namespace Amuse {
                     m_matrices.pop_back();
                     m_bounds.pop_back();
                 }
+
+                // 非同期削除キューに積む
+                delete command.proxy;
 			}
 			if(command.type == MeshCommandType::Update) {
 				m_matrices.at(command.proxy->gindex) = command.matrix;
 				m_bounds.at(command.proxy->gindex) = command.bounds;
 			}
 		}
-
+        m_commands.clear();
     }
 
     s32 CalculateLOD(RenderView* view, const Bounds& bounds) {
@@ -120,11 +126,14 @@ namespace Amuse {
                     auto& vunit = mvd.cpu.units[ukey];
 
                     // インスタンスごとにLODとカリングの結果を見てLODごとのインスタンス列に振り分ける
-                    for(auto proxy:unit.proxies) {
-                        auto instance = proxy->gindex;
-                        if(!mvd.cpu.culls[instance]) {
-                            s32 level = mvd.cpu.lods[instance];
-                            vunit.lods[level].instances.push_back(instance);
+                    if (!ukey.mesh->getLods().empty()) {
+                        vunit.lods.resize(ukey.mesh->getLods().size());
+                        for (auto proxy : unit.proxies) {
+                            auto instance = proxy->gindex;
+                            if (!mvd.cpu.culls[instance]) {
+                                s32 level = mvd.cpu.lods[instance];
+                                vunit.lods[level].instances.push_back(instance);
+                            }
                         }
                     }
                 }
@@ -146,33 +155,37 @@ namespace Amuse {
                 for(auto& [ukey,unit] : m_units) {
                     auto& vunit = mvd.cpu.units[ukey];
 
-                    for(auto [level,lod] : Indexed(ukey.mesh->lods)) {
+                    for(auto [level,lod] : Indexed(ukey.mesh->getLods())) {
                         auto& vlod = vunit.lods[level];
 
                         for(auto& section:lod.sections) {
 
-                            auto& resource = ukey.mesh->lods[level];
+                            const auto& materials = ukey.overrideMaterials.empty() ? ukey.mesh->getMaterials() : ukey.overrideMaterials;
+                            const auto* resource = try_get(ukey.mesh->getLods(),level);
 
-                            MaterialDrawPacket packet {
-                                .material = ukey.overrideMaterials.empty() ? ukey.mesh->materials.at(section.material) : ukey.overrideMaterials.at(section.material),
-                                .layout = resource.buffer.layout,
-                                .vertices = resource.buffer.vertices,
-                                .indices = resource.buffer.indices,
-                                .args = {
-                                    .startVertex = (u32)section.baseVertex,
-                                    .startIndex = (u32)section.indexStart,
-                                    .indexCount = (u32)section.indexCount,
-                                    .startInstance = (u32)vlod.instanceStart,
-                                    .instanceCount = (u32)vlod.instanceCount,
-                                },
-                            };
-                            mvd.cpu.packets.push_back(packet);
+                            // NOTE マテリアルが存在しない場合はデフォルトマテリアルを設定するべき？
+                            if (is_in_range(section.material, materials) && resource) {
+                                MaterialDrawPacket packet {
+                                    .material = materials.at(section.material),
+                                    .layout = resource->layout,
+                                    .vertices = MeshPool::Instance().vertices.getBuffer(),
+                                    .indices = MeshPool::Instance().indices.getBuffer(),
+                                    .args = DrawIndexedParam {
+                                        .startVertex = static_cast<u32>(section.baseVertex + resource->vertices.start / resource->layout->getDesc().vertexStride),
+                                        .startIndex = static_cast<u32>(section.indexStart + resource->indices.start / sizeof(u32)),
+                                        .indexCount = (u32)section.indexCount,
+                                        .startInstance = (u32)vlod.instanceStart,
+                                        .instanceCount = (u32)vlod.instanceCount,
+                                    },
+                                };
+                                mvd.cpu.packets.push_back(packet);
+                            }
                         }
                     }
                 }
 
                 // GPUにデータを転送
-                {
+                if(0){
                     auto& block = view->get<MaterialViewData>().block;
 
                     mvd.gpu.update(mvd.cpu);
@@ -194,6 +207,13 @@ namespace Amuse {
 	{
 	    // バッファが未生成orサイズが足りない場合は再生成
 	    // cpuのデータをgpuに書き込む
+		bool bNeedResize = !instances || instances->getDesc().size < cpu.instances.size() * sizeof(u32);
+        if (bNeedResize) {
+			BufferDesc desc = BufferDesc::Structured<u32>(cpu.instances.size());
+			instances = Buffer::Create(desc);
+        }
+
+		instances->update(cpu.instances.size() * sizeof(u32), cpu.instances.data(), 0);
     }
 
 }

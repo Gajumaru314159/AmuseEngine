@@ -14,6 +14,12 @@ namespace Amuse {
 	//! @ingroup AmuseRPI
 	class RenderFeature {
 	public:
+		//! @brief 更新コンテキスト
+		struct UpdateContext {
+			RenderScene* scene; //!< 描画シーン
+			Span<RenderView*> views; //!< 描画ビュー
+		};
+	public:
 
 		//! @brief RTTI 情報を宣言する
 		AMUSE_RTTI();
@@ -21,9 +27,10 @@ namespace Amuse {
 		//! @brief デストラクタ
 		virtual ~RenderFeature(){}
 
-		//! @brief      描画	
-		virtual void render(FG& fg) {}
-		
+		//! @brief      更新	
+		//! @details	ゲームスレッドから実行されます。ゲームスレッド用のデータからレンダースレッドに向けたコピーを生成します。
+		virtual void update(UpdateContext& context) {}
+
 	};
 
 }

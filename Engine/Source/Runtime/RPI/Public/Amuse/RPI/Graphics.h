@@ -13,7 +13,7 @@
 
 namespace Amuse {
 
-    class MaterialManager;
+    class MeshPool;
 
     //! @brief      システムをServiceInjectorに登録
     void RegisterGraphicsService(ServiceInjector&);
@@ -24,7 +24,7 @@ namespace Amuse {
     public:
 
         //! @brief      コンストラクタ
-        Graphics(Device& rhi, MaterialManager&);
+        Graphics(Device& rhi, MeshPool&);
 
         //! @brief      デストラクタ
         ~Graphics();

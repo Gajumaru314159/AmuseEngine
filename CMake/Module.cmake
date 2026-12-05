@@ -164,7 +164,7 @@ endfunction()
 function(amuse_add_test)
 	if(AMUSE_TEST)
         # GoogleTestをリンク
-        list(APPEND private_libs GTest::gtest_main)
+        list(APPEND private_libs GTest::gtest Entry)
         
         # ソースコードを登録
         _amuse_glob_sources(sources)

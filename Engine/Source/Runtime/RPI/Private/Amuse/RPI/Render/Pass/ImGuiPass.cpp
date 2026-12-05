@@ -343,39 +343,39 @@ namespace Amuse {
 		Ref<Shader> vs;
 		Ref<Shader> ps;
 		{
-			String code =
-				"Texture2D g_mainTex:register(t0);								\n"
-				"SamplerState g_mainSampler:register(s1);						\n"
-				"cbuffer vertexBuffer : register(b2) {							\n"
-				"	float4x4 proj;												\n"
-				"};																\n"
-				"// IN / OUT													\n"
-				"struct VsIn {													\n"
-				"  float2 pos	:POSITION;										\n"
-				"  float2 uv	    :TEXCOORD0;									\n"
-				"  float4 color	:COLOR0;										\n"
-				"};																\n"
-				"struct PsIn {													\n"
-				"  float4 pos	:SV_POSITION;									\n"
-				"  float2 uv	    :TEXCOORD0;									\n"
-				"  float4 color	:COLOR0;										\n"
-				"};																\n"
-				"// エントリ													\n"
-				"struct PsOut {													\n"
-				"  float4 color	:SV_TARGET0;									\n"
-				"};																\n"
-				"PsIn VS_Main(VsIn i) {											\n"
-				"    PsIn o;													\n"
-				"    o.pos = mul( proj, float4(i.pos.xy, 0, 1));				\n"
-				"    o.color = i.color;								            \n"
-				"    o.uv  = i.uv;				                                \n"
-				"    return o;													\n"
-				"}																\n"
-				"PsOut PS_Main(PsIn i){											\n"
-				"	PsOut o;													\n"
-				"	o.color = g_mainTex.Sample(g_mainSampler,i.uv)*i.color;		\n"
-				"    return o;											        \n"
-				"}																\n";
+			String code =R"(
+				Texture2D g_mainTex:register(t0);
+				SamplerState g_mainSampler:register(s1);\
+				cbuffer vertexBuffer : register(b2) {\
+					float4x4 proj;
+				};
+				// IN / OUT
+				struct VsIn {
+				  float2 pos	:POSITION;
+				  float2 uv	    :TEXCOORD0;
+				  float4 color	:COLOR0;
+				};
+				struct PsIn {
+				  float4 pos	:SV_POSITION;
+				  float2 uv	    :TEXCOORD0;
+				  float4 color	:COLOR0;
+				};
+				// エントリ
+				struct PsOut {
+				  float4 color	:SV_TARGET0;
+				};
+				PsIn VS_Main(VsIn i) {
+				    PsIn o;
+				    o.pos = mul( proj, float4(i.pos.xy, 0, 1));
+				    o.color = i.color;
+				    o.uv  = i.uv;
+				    return o;
+				}
+				PsOut PS_Main(PsIn i){
+					PsOut o;
+					o.color = g_mainTex.Sample(g_mainSampler,i.uv)*i.color;	
+				    return o;
+				})";
 
 			vs = Shader::CompileVS(code);
 			ps = Shader::CompilePS(code);
@@ -415,7 +415,7 @@ namespace Amuse {
 		unsigned char* pixels;
 
 		// フォント読み込み
-		File file("Assets/Font/ipaexg.ttf");
+		File file("../Resources/Font/ipaexg.ttf");
 		if (Blob blob(file); blob) {
 			ImFontConfig config;
 			m_fontBlob = ::ImGui::MemAlloc(blob.size());

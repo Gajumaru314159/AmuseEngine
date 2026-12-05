@@ -3,6 +3,8 @@
 //! @author		Gajumaru
 //***********************************************************
 #pragma once
+#include <iterator>
+#include <type_traits>
 #include <Amuse/Core/Core.h>
 #include <Amuse/RHI/GraphicObject.h>
 #include <Amuse/RHI/Types/BufferDesc.h>
@@ -38,12 +40,32 @@ namespace Amuse {
 			return Create(desc);
 		}
 
+		//! @brief  連続した初期データから頂点バッファを作成
+		template<typename TRange>
+			requires requires(const TRange& range) { std::data(range); std::size(range); }
+		static Ref<Buffer> CreateVertex(StringView name, const TRange& vertices, BufferFlags flags = BufferFlag::Vertex) {
+			using TVertex = std::remove_cvref_t<decltype(*std::data(vertices))>;
+			auto desc = BufferDesc::Vertex<TVertex>(std::size(vertices), flags);
+			desc.name = name;
+			return Create(desc, BlobView(std::data(vertices), desc.size));
+		}
+
 		//! @brief  インデックスバッファを作成
 		template<typename TIndex>
 		static Ref<Buffer> CreateIndex(StringView name, u64 count, BufferFlags flags = BufferFlag::Index) {
 			auto desc = BufferDesc::Index<TIndex>(count, flags);
 			desc.name = name;
 			return Create(desc);
+		}
+
+		//! @brief  連続した初期データからインデックスバッファを作成
+		template<typename TRange>
+			requires requires(const TRange& range) { std::data(range); std::size(range); }
+		static Ref<Buffer> CreateIndex(StringView name, const TRange& indices, BufferFlags flags = BufferFlag::Index) {
+			using TIndex = std::remove_cvref_t<decltype(*std::data(indices))>;
+			auto desc = BufferDesc::Index<TIndex>(std::size(indices), flags);
+			desc.name = name;
+			return Create(desc, BlobView(std::data(indices), desc.size));
 		}
 
 		//! @brief  定数バッファを作成

@@ -2,7 +2,7 @@
 //! @file
 //! @author		Gajumaru
 //***********************************************************
-#include <Amuse/RPI/Render/Pipeline/UniversalRenderPipeline.h>
+#include <Amuse/RPI/Render/Pipeline/DefaultRenderPipeline.h>
 #include <Amuse/RPI/Render/Feature/CameraRenderFeature.h>
 #include <Amuse/RPI/Render/Feature/ImGuiRenderFeature.h>
 #include <Amuse/RPI/Render/Feature/MaterialRenderFeature.h>
@@ -12,14 +12,15 @@
 
 namespace Amuse {
 
-	void UniversalRenderPipeline::setup(RenderScene& scene, RenderFeatureSet& features) const {
+	void DefaultRenderPipeline::setup(RenderScene& scene, RenderFeatureSet& features) const {
 		features.add<MaterialRenderFeature>(scene);
+		features.add<MeshRenderFeature>(scene);
 		features.add<ImGuiRenderFeature>(scene);
 		features.add<CameraRenderFeature>(scene);
 		features.add<PointLightRenderFeature>();
 	}
 
-	void UniversalRenderPipeline::render(FG& fg, RenderScene& scene) const {
+	void DefaultRenderPipeline::render(FG& fg, RenderScene& scene) const {
 		if (auto light = scene.findFeature<PointLightRenderFeature>()) {
 			light->render(fg,scene);
 		}
@@ -30,13 +31,17 @@ namespace Amuse {
 		}
 	}
 
-	void UniversalRenderPipeline::render(FG& fg, RenderView& view) const {
+	void DefaultRenderPipeline::render(FG& fg, RenderView& view) const {
+
+		if (auto feature = view.findFeature<MaterialRenderFeature>()) {
+			feature->cleanup(view);
+		}
 
 		auto size = view.get<OutputViewData>().size();
 
 		if (!size) return;
 
-		// リソースセットアップ6
+		// リソースセットアップ
 
 		struct Resources {
 			FGResource albedo;

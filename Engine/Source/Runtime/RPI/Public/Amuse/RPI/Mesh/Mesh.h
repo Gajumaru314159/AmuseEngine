@@ -4,76 +4,109 @@
 //***********************************************************
 #pragma once
 #include <Amuse/Core/Geometry/Bounding.h>
+#include <Amuse/Core/Template/Utility/Utility.h>
+#include <Amuse/Core/Misc/Blob.h>
 #include <Amuse/RHI/VertexLayout.h>
-#include <Amuse/RHI/CommandList.h>
 #include <Amuse/RPI/Material/Material.h>
+#include <Amuse/RPI/Mesh/MeshPool.h>
 
 namespace Amuse {
 
-	//! @brief メッシュ LOD の GPU バッファ
+	//! @brief メッシュ生成時の描画セクション定義
 	//! @ingroup AmuseRPI
-	struct MeshLodBuffer
-	{
-		Ref<VertexLayout> layout; //!< 頂点レイアウト
-		Ref<Buffer> vertices; //!< 頂点バッファ
-		Ref<Buffer> indices; //!< インデックスバッファ
+	struct MeshSectionDesc {
+		s32 material   = 0; //!< マテリアルインデックス
+		s32 indexStart = 0; //!< インデックス開始位置
+		s32 indexCount = 0; //!< インデックス数
+		s32 baseVertex = 0; //!< ベース頂点
 	};
-	//! @brief メッシュ LOD の CPU 側頂点ソース
+
+	//! @brief CPUアクセス可能なメッシュデータ
 	//! @ingroup AmuseRPI
-	struct MeshLodSource
-	{
-		Vector<u32>		indices; //!< インデックス配列
-		Vector<Vec3>	positions; //!< 位置配列
-		Vector<Vec3>	normals; //!< 法線配列
-		Vector<Vec3>	binormals; //!< 従法線配列
-		Vector<Vec3>	tangents; //!< 接線配列
-		Vector<Vec2>	uvs; //!< UV 配列
-		Vector<Color>	colors; //!< 頂点色配列
+	struct MeshLodSource {
+		Vector<Vec3>			positions;		//!< 位置配列
+		Vector<Vec3>			normals;		//!< 法線配列
+		Vector<Vec3>			binormals;		//!< 従法線配列
+		Vector<Vec3>			tangents;		//!< 接線配列
+		Vector<Vec2>			uvs;			//!< UV 配列
+		Vector<Color>			colors;			//!< 頂点色配列
+		Vector<u32>				indices;		//!< インデックス配列
 	};
 
 	//! @brief メッシュ内のマテリアル割り当て範囲
 	//! @ingroup AmuseRPI
-	struct MeshSection
-	{
-		s32 material = 0; //!< マテリアルインデックス
-		s32 baseVertex = 0; //!< ベース頂点
+	struct MeshSection {
+		s32 material   = 0; //!< マテリアルインデックス
 		s32 indexStart = 0; //!< インデックス開始位置
 		s32 indexCount = 0; //!< インデックス数
+		s32 baseVertex = 0; //!< ベース頂点
 	};
 
-	//! @brief メッシュの LOD データ
+	//! @brief 生成済みメッシュの LOD データ
 	//! @ingroup AmuseRPI
-	struct MeshLod
-	{
-		MeshLodBuffer buffer; //!< GPU バッファ
-		Optional<MeshLodSource> source; //!< CPU 側頂点ソース
-		Vector<MeshSection> sections; //!< 描画セクション
-		Bounds bounds; //!< 境界ボックス
-		bool bKeepSource = false; //!< ソース保持フラグ
+	struct MeshLod {
+		Ref<VertexLayout>		layout;			//!< 頂点レイアウト
+		MeshBuffer				vertices;		//!< 頂点バッファ範囲
+		MeshBuffer				indices;		//!< インデックスバッファ範囲
+		Box						bounds;			//!< バウンズ
+		Vector<MeshSection>		sections;		//!< 描画セクション
+		UPtr<MeshLodSource>		source;			//!< 元データ	
 	};
 
 	//! @brief 描画用メッシュリソース
 	//! @ingroup AmuseRPI
-	class Mesh : public RefObject
-	{
+	class Mesh : public RefObject {
 	public:
-		Bounds bounds; //!< 境界ボックス
-		Vector<MeshLod> lods; //!< LOD 一覧
-		Vector<Ref<Material>> materials; //!< マテリアル一覧
-	public:
-		//! @brief 空のメッシュを生成する
-		static Ref<Mesh> Create();
-		//! @brief ファイルからメッシュを読み込む
 		static Ref<Mesh> Load(StringView path);
 	public:
+		Mesh(struct MeshBuilder&);
+		~Mesh();
+		const Vector<MeshLod>& getLods()const { return m_lods; }
+		const Vector<Ref<Material>>& getMaterials()const { return m_materials; }
+	private:
+		Vector<MeshLod>			m_lods;
+		Vector<Ref<Material>>	m_materials;
+		Box						m_bounds;
+	};
 
-		//! @brief CPU 側ソースから GPU バッファを生成する
-		void apply();
-		//! @brief CPU 側ソースを破棄する
-		void clearSources();
 
-	protected:
-		Mesh() = default;
+
+
+	//! @brief メッシュLODデータ構築ヘルパー
+	//! @ingroup AmuseRPI
+	struct MeshLodBuilder {
+		// パック済み構築
+		Blob					packed;			//!< パッキング済み頂点列
+		Ref<VertexLayout>		layout;			//!< 頂点レイアウト
+
+		// 非パック図済み構築
+		Vector<Vec3>			positions;		//!< 位置配列
+		Vector<Vec3>			normals;		//!< 法線配列
+		Vector<Vec3>			binormals;		//!< 従法線配列
+		Vector<Vec3>			tangents;		//!< 接線配列
+		Vector<Vec2>			uvs;			//!< UV 配列
+		Vector<Color>			colors;			//!< 頂点色配列
+		
+		// 共通設定
+		Vector<u32>				indices;		//!< インデックス配列
+		Box						bounds;			//!< バウンズ
+		Vector<MeshSection>		sections;		//!< 描画セクション
+		bool					accessable = false;
+	};
+
+	//! @brief メッシュデータ構築ヘルパー
+	//! @ingroup AmuseRPI
+	struct MeshBuilder {
+		String					name;			//!< 名前
+		Vector<MeshLodBuilder>	lods;			//!< LOD 定義
+		Vector<Ref<Material>>	materials;		//!< マテリアル
+		Box						bounds;			//!< バウンズ
+
+		//! @brief Mesh を構築する
+		Ref<Mesh> build();
+		void clear();
+
+		static Ref<Mesh> CreateBox(const Ref<Material>& material, Vec3 scale);
 	};
 
 }

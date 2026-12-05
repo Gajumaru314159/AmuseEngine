@@ -4,17 +4,9 @@
 //***********************************************************
 #include <RPITest.h>
 #include <Amuse/Core/Utility/DI.h>
-#include <Amuse/RPI/All.h>
 #include <Amuse/RHI/All.h>
-#include <Amuse/Platform/System.h>
-#include <Amuse/Platform/Window.h>
-#ifdef OS_WINDOWS
-#include <Amuse/DirectX12RHI/System.h>
-#include <Amuse/DirectX12RHI/DirectX12RHIConfig.h>
-#endif
 #include <Amuse/RPI/Material/MaterialBlock.h>
-#include <Amuse/VulkanRHI/System.h>
-#include <Amuse/VulkanRHI/VulkanRHIConfig.h>
+#include <Amuse/Platform/Window.h>
 
 namespace Amuse {
 	class SystemResource;

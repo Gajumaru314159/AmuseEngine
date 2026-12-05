@@ -6,6 +6,7 @@
 #include <Amuse/RPI/FrameGraph/FG.h>
 #include <Amuse/RHI/SwapChain.h>
 #include <Amuse/RHI/RenderTexture.h>
+#include <Amuse/RHI/CommandList.h>
 #include <Amuse/RPI/Render/Feature/MaterialRenderFeature.h>
 namespace Amuse {
 

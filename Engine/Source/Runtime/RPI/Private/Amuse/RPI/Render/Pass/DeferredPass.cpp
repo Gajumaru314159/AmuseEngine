@@ -16,90 +16,55 @@ namespace Amuse {
 
 	DeferredPass::DeferredPass() {
 
-		m_mesh = Mesh::Create();
-		auto& md = m_mesh->lods.emplace_back().source.emplace();
-		//md.name = "FullScreen";
-		md.positions = {
-			Vec3(-1,1,0),
-			Vec3(1,1,0),
-			Vec3(-1,-1,0),
-			Vec3(1,-1,0),
-		};
-		md.uvs = {
-			Vec2(0,0),
-			Vec2(1,0),
-			Vec2(0,1),
-			Vec2(1,1),
-		};
-		md.indices = {
-			0,1,2,
-			1,3,2
-		};
-		auto& section = m_mesh->lods[0].sections.emplace_back();
-		section.indexCount = 6;
-
-		m_mesh->apply();
-
-		/*
-		struct Vertex
-		{
-			Vec3 position;
-			Vec2 uv;
-		};
-
-		Vertex vertices[] {
-			{ Vec3(-1,1,0),  Vec2(0,0)},
-			{ Vec3(1,1,0),   Vec2(1,0)},
-			{ Vec3(-1,-1,0), Vec2(0,1)},
-			{ Vec3(1,-1,0),  Vec2(1,1)},
-		};
-		u16 indices[] = {
-			0,1,2,
-			1,3,2
-		};
-
-		auto layout = VertexLayout::Create(
-			VertexLayoutDesc{
-				.name = "FullScreen",
-				.attributes = {
-					VertexAttribute(Semantic::Position, offsetof(Vertex, position), ElementType::Float, 3),
-					VertexAttribute(Semantic::TexCoord, offsetof(Vertex, uv), ElementType::Float, 2),
+		MeshBuilder builder {
+			.name = "FullScreen",
+			.lods = {{
+				.positions = {
+					Vec3(-1,1,0),
+					Vec3(1,1,0),
+					Vec3(-1,-1,0),
+					Vec3(1,-1,0),
 				},
-				.vertexStride = sizeof(Vertex),
-			}
-		);
+				.uvs = {
+					Vec2(0,0),
+					Vec2(1,0),
+					Vec2(0,1),
+					Vec2(1,1),
+				},
+				.indices = {
+					0,1,2,
+					1,3,2
+				},
+				.sections = {{ 0, 0, 6, 0 }},
+			}},
+		};
+		m_mesh = builder.build();
 
-		m_mesh = Mesh::Create();
-		m_mesh->lods.resize(1);
-		m_mesh->lods[0].buffer.layout = layout;
-		m_mesh->lods[0].buffer.vertices = Buffer::Create(BufferDesc::Vertex<Vertex>(std::size(vertices)),BlobView(vertices));
-		m_mesh->lods[0].buffer.indices = Buffer::Create(BufferDesc::Index<u16>(std::size(indices)),BlobView(indices));
-		m_mesh->lods[0].sections.emplace_back(MeshSection{ 0, 0, static_cast<s32>(std::size(indices)) });
-		*/
 	}
 
 	DeferredPass::Output DeferredPass::render(FG& fg, RenderView& view, const Input& input)const {
 		auto& data = view.get<DeferredData>();
 		if (!data.material) {
 			data.material = [&] {
-
-				auto code = File::ReadAllText("Assets/Shader/DeferredLight.hlsl");
+				
+				auto code = File::ReadAllText("../Shaders/DeferredLight.hlsl");
 				AMUSE_ASSERT(code, "ファイル読み込み失敗");
 
-				MaterialShaderDesc desc;
-				desc.name = "DeferredLight";
-				desc.textures = { "Main" ,"Normal","Params", "Depth" };
-				desc.integers = { "GBuffer" };
-
-				MaterialPass& pass = desc.passes["PostProcess"];
-
-				auto& shaders = pass.qualities.emplace_back();
-
-				shaders.colors = { TextureFormat::RGBA8 };
-				shaders.vs = Shader::CompileVS(code.value());
-				shaders.ps = Shader::CompilePS(code.value());
-				shaders.inputLayout = {
-					{Semantic::Position,ElementType::Float,4},
+				MaterialShaderDesc desc{
+					.name = "DeferredLight",
+					.textures { "Main" ,"Normal","Params", "Depth" },
+					.integers { "GBuffer" },
+					.passes {
+						{
+							.name = "PostProcess",
+							.vs = Shader::CompileVS(code.value()),
+							.ps = Shader::CompilePS(code.value()),
+							.layout = {
+								{Semantic::Position,ElementType::Float,4},
+							},
+							.colors = { TextureFormat::RGBA8 },
+						}
+					}
 				};
 
 				return Material::Create(desc);
@@ -140,6 +105,7 @@ namespace Amuse {
 
 				cmdList->beginRenderPass(param);
 
+				// NOTE: Mesh以外でも描画したい...
 				MaterialBlockSet blocks(view);
 				data.material->record(cmdList, blocks, m_mesh, 0, "PostProcess");
 

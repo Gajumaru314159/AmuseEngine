@@ -6,9 +6,8 @@
 #include <Amuse/RPI/Render/RenderFeature.h>
 #include <Amuse/RPI/Render/RenderView.h>
 #include <Amuse/RPI/Material/MaterialBlock.h>
-#include <Amuse/RPI/Material/MaterialSystem.h>
-
-#include <Amuse/RHI/CommandList.h>
+#include <Amuse/RHI/Forward.h>
+#include <Amuse/RHI/Types/CommandParam.h>
 
 namespace Amuse {
 
@@ -42,8 +41,16 @@ namespace Amuse {
 	//! @brief RenderView ごとのマテリアル描画データ
 	struct MaterialViewData {
 		MaterialBlock block; //!< ビューマテリアルブロック
-		HashMap<String,MaterialDrawPass> passes; //!< パス別描画項目
+		HashMap<String, MaterialDrawPass> passes; //!< パス別描画項目
 	};
+
+
+	struct ThreadLocalDrawData {
+		Vector<MaterialDrawItem> items;
+
+	};
+
+
 
 	//! @brief      マテリアル描画機能
 	//! @ingroup AmuseRPI
@@ -51,25 +58,24 @@ namespace Amuse {
 	public:
 
 		//! @brief RTTI 情報を宣言する
-		AMUSE_RTTI();
+		AMUSE_RTTI2;
 
 		//! @brief シーン用マテリアル描画機能を生成する
 		explicit MaterialRenderFeature(RenderScene& scene);
 
 		//! @brief 描画要素を追加
-		void addDrawPackets(RenderView* view,Span<MaterialDrawPacket> packets);
+		//! @details 毎フレーム描画よそを登録する必要があります。
+		void addDrawPackets(RenderView* view, Span<MaterialDrawPacket> packets);
 
 		//! @brief      描画
-		bool render(RenderView* view,Ref<CommandList>& cmdList, MaterialBlockSet& blocks, StringView pass);
+		//! @details 指定した描画パスに登録されたマテリアル描画をコマンドリストに記録します。
+		bool render(StringView pass, RenderView* view, Ref<CommandList>& cmdList);
 
 		//! @brief 指定ビューの描画データを破棄する
-		void cleanup(RenderView* view);
+		void cleanup(RenderView& view);
 
 		//! @brief シーン用マテリアルブロックを取得する
 		MaterialBlock& getSceneBlock() { return m_block; }
-
-
-
 
 	private:
 

@@ -44,6 +44,11 @@ namespace Amuse {
 			rdesc.layouts = { m_blockDesc.layout, layouts.global, layouts.scene, layouts.view };
 		}
 
+		for (auto [index, pass] : Indexed(m_desc.passes)) {
+			m_passMap.emplace(pass.name,index);
+		}
+
+
 		m_signature = RootSignature::Create(rdesc);
 	}
 
@@ -54,79 +59,40 @@ namespace Amuse {
 		PipelineKey key;
 		key.layout = layout;
 
-		for (auto& [passName, pass] : m_desc.passes) {
-			key.pass = passName;
-			for (auto [qualityIndex, quality] : Indexed(pass.qualities)) {
-				key.qualityIndex = qualityIndex;
-				createPipeline(key, quality, layout);
-			}
+		for (auto& pass : m_desc.passes) {
+			key.pass = pass.name;
+			createPipeline(key, pass, layout);
 		}
 
 		return true;
 	}
 
-	s32 MaterialShader::calcQualityIndex(StringView passName, s32 quality) const {
-
-		// パス名か定義を取得
-		auto passItr = m_desc.passes.find(passName);
-
-		if (passItr == m_desc.passes.end()) {
-			LOG_ERROR("PipelineStateの生成に失敗。{}は{}に登録されていないMaterialPassです。", passName, m_desc.name);
-			return -1;
-		}
-
-		const MaterialPass& pass = passItr->second;
-
-		if (pass.qualities.empty()) {
-			LOG_ERROR("MaterialPassに有効なシェーダーが含まれていません [name={}]", m_desc.name);
-			return -1;
-		}
-
-		// 品質選択
-		s32 index = -1;
-		for (auto& shaders : pass.qualities) {
-			if (quality < shaders.quality) break;
-			index++;
-		}
-
-		return index;
-	}
-
-	Ref<PipelineState> MaterialShader::getPipeline(const Ref<VertexLayout>& layout, StringView passName, s32 quality) {
+	Ref<PipelineState> MaterialShader::getPipeline(const Ref<VertexLayout>& layout, StringView passName) {
 
 		if (!layout) return nullptr;
 
 		// パス名からパスを取得
-		auto passItr = m_desc.passes.find(passName);
+		auto passItr = m_passMap.find(passName);
 
-		if (passItr == m_desc.passes.end()) {
+		if (passItr == m_passMap.end()) {
 			LOG_ERROR("PipelineStateの生成に失敗。{}は{}に登録されていないMaterialPassです。", passName, m_desc.name);
 			return nullptr;
 		}
 
-		const MaterialPass& pass = passItr->second;
-
-		// 品質選択
-		s32 qualityIndex = calcQualityIndex(passName, quality);
-
-		if (!is_in_range(qualityIndex, pass.qualities)) {
-			LOG_ERROR("MaterialPassに有効なシェーダーが含まれていません [name={},quality={}]", m_desc.name, quality);
-			return nullptr;
-		}
+		const auto& pass = m_desc.passes.at(passItr->second);
 
 		// PipelineKeyからPipelineを取得
 
 		PipelineKey key{
 			String(passName),
-			qualityIndex,
 			layout
 		};
 
-		return createPipeline(key, pass.qualities.at(qualityIndex), layout);
+		return createPipeline(key, pass, layout);
 	}
 
 	//! @brief PipelineStateを作成 
-	Ref<PipelineState> MaterialShader::createPipeline(const PipelineKey& key, const ShaderSet& shaders, const Ref<VertexLayout>& vertexLayout) {
+	Ref<PipelineState> MaterialShader::createPipeline(const PipelineKey& key, const MaterialShaderPass& pass, const Ref<VertexLayout>& vertexLayout) {
 		// 既に作成済み
 		{
 			ScopeLock lock(m_pipelinesLock);
@@ -138,18 +104,22 @@ namespace Amuse {
 		// PipelineStateを作成
 		PipelineStateDesc desc;
 		desc.name = m_desc.name;
-		desc.colors = shaders.colors;
-		desc.depth = shaders.depth;
+		desc.colors = pass.colors;
+		desc.depth = pass.depth;
 		desc.rootSignature = m_signature;
 		desc.vertexLayout = vertexLayout;
-		desc.vs = shaders.vs;
-		desc.ps = shaders.ps;
-		desc.sample = shaders.sample;
-		desc.blend = shaders.blend;
-		desc.rasterizer = shaders.rasterizer;
-		desc.depthStencil = shaders.depthStencil;
+		desc.vs = pass.vs;
+		desc.ps = pass.ps;
+		desc.sample = pass.sample;
+		desc.blend = pass.blend;
+		desc.rasterizer = pass.rasterizer;
+		desc.depthStencil = pass.depthStencil;
 
 		Ref<PipelineState> pipeline = PipelineState::Create(desc);
+
+		if (!pipeline) {
+			return nullptr;
+		}
 
 		// マップに登録
 		{

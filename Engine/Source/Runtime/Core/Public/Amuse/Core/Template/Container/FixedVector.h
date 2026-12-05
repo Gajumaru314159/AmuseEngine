@@ -339,7 +339,7 @@ namespace Amuse {
         constexpr iterator emplace(const_iterator pos, Args&&... args) {
             if (m_size >= N) throw std::overflow_error("FixedVector: overflow");
             auto index = pos - cbegin();
-            if (index < m_size) {
+            if (index < static_cast<decltype(index)>(m_size)) {
                 std::move_backward(begin() + index, end(), end() + 1);
             }
             m_data[index] = T(std::forward<Args>(args)...);
@@ -350,7 +350,7 @@ namespace Amuse {
         //! @brief 指定位置の要素を取り除き、次の要素を指すイテレータを返す。
         constexpr iterator erase(const_iterator pos) {
             auto index = pos - cbegin();
-            if (index < m_size) {
+            if (index < static_cast<decltype(index)>(m_size)) {
                 std::move(begin() + index + 1, end(), begin() + index);
                 --m_size;
             }
@@ -361,9 +361,9 @@ namespace Amuse {
         constexpr iterator erase(const_iterator first, const_iterator last) {
             auto start_index = first - cbegin();
             auto end_index = last - cbegin();
-            if (start_index < end_index && end_index <= m_size) {
+            if (start_index < end_index && end_index <= static_cast<decltype(end_index)>(m_size)) {
                 std::move(begin() + end_index, end(), begin() + start_index);
-                m_size -= (end_index - start_index);
+                m_size -= static_cast<size_type>(end_index - start_index);
             }
             return begin() + start_index;
         }
@@ -423,7 +423,7 @@ namespace Amuse {
         constexpr iterator insert_impl(const_iterator pos, U&& value) {
             if (m_size >= N) throw std::overflow_error("FixedVector: overflow");
             auto index = pos - cbegin();
-            if (index < m_size) {
+            if (index < static_cast<decltype(index)>(m_size)) {
                 std::move_backward(begin() + index, end(), end() + 1);
             }
             m_data[index] = std::forward<U>(value);

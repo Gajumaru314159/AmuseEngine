@@ -58,18 +58,14 @@ namespace Amuse {
 		m_block.setInteger(name, value);
 	}
 
-	s32 Material::calcQualityIndex(StringView pass, s32 quality) const {
-		return m_shader->calcQualityIndex(pass, quality);
-	}
-
 	bool Material::prepare(const Ref<Mesh>& mesh) {
 		if (!mesh) return false;
-		if (!mesh->lods.empty()) {
-			return m_shader->prepare(mesh->lods[0].buffer.layout);
+		if (!mesh->getLods().empty()) {
+			return m_shader->prepare(mesh->getLods().at(0).layout);
 		}
 
-		for (auto& lod : mesh->lods) {
-			if (!m_shader->prepare(lod.buffer.layout)) {
+		for (const auto& lod : mesh->getLods()) {
+			if (!m_shader->prepare(lod.layout)) {
 				return false;
 			}
 		}
@@ -77,17 +73,17 @@ namespace Amuse {
 		return true;
 	}
 
-	void Material::record(Ref<CommandList>& commandList, MaterialBlockSet& blocks, const Ref<Mesh>& mesh, s32 submesh, StringView passName, s32 quality) {
+	void Material::record(Ref<CommandList>& commandList, MaterialBlockSet& blocks, const Ref<Mesh>& mesh, s32 submesh, StringView passName) {
 
 		if (!mesh) return;
 		Ref<VertexLayout> layout;
-		if (!mesh->lods.empty()) {
-			layout = mesh->lods[0].buffer.layout;
+		if (!mesh->getLods().empty()) {
+			layout = mesh->getLods().at(0).layout;
 		} else {
 			return;
 		}
 
-		Ref<PipelineState> pipeline = m_shader->getPipeline(layout, passName, quality);
+		Ref<PipelineState> pipeline = m_shader->getPipeline(layout, passName);
 		if (!pipeline) return;
 
 		commandList->setPipelineState(pipeline);
@@ -98,21 +94,22 @@ namespace Amuse {
 		if (blocks.view)blocks.view->record(commandList, 3);
 
 
-		auto& buffer = mesh->lods[0].buffer;
+		const auto& lod = mesh->getLods().at(0);
+		auto& pool = MeshPool::Instance();
 
-		if (buffer.indices) {
-			commandList->setIndexBuffer(buffer.indices);
+		if (lod.indices.size != 0) {
+			commandList->setIndexBuffer(pool.indices.getBuffer());
 		}
-		if (buffer.vertices) {
+		if (lod.vertices.size != 0) {
 
-			auto section = mesh->lods[0].sections.at(submesh);
+			auto section = lod.sections.at(submesh);
 
 			DrawIndexedParam param{};
-			param.startVertex = section.baseVertex;
-			param.startIndex = section.indexStart;
+			param.startVertex = section.baseVertex + lod.vertices.start / lod.layout->getDesc().vertexStride;
+			param.startIndex = section.indexStart + lod.indices.start / sizeof(u32);
 			param.indexCount = section.indexCount;
 
-			commandList->setVertexBuffer(buffer.vertices);
+			commandList->setVertexBuffer(pool.vertices.getBuffer());
 			commandList->drawIndexed(param);
 
 		}

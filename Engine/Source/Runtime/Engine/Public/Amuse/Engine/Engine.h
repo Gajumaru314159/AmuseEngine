@@ -6,6 +6,8 @@
 #include <Amuse/Core/Core.h>
 
 namespace Amuse {
+
+	class Mesh;
 	
 	struct TransformComponent {
 		Transform local;
@@ -43,8 +45,8 @@ namespace Amuse {
 		f32 fov{ 60.0f };
 	};
 
-	struct MeshCompoennt {
-
+	struct MeshComponent {
+		Ref<Mesh> mesh;
 	};
 	struct SkeletalMeshCompoennt {
 
@@ -128,4 +130,5 @@ namespace Amuse {
 	struct NavMeshLinkComponent {
 
 	};
+
 }

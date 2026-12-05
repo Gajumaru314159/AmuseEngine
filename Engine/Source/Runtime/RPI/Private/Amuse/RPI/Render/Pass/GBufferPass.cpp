@@ -5,6 +5,7 @@
 #include <Amuse/RPI/Render/Pass/GBufferPass.h>
 #include <Amuse/RPI/FrameGraph/FG.h>
 #include <Amuse/RPI/Render/Feature/MaterialRenderFeature.h>
+#include <Amuse/RHI/CommandList.h>
 namespace Amuse {
 
 	EarlyZPass::EarlyZPass() {
@@ -21,8 +22,6 @@ namespace Amuse {
 			[&](const Output& output, FGResources& resources, Ref<CommandList>& cmdList) {
 				if (auto feature = view.findFeature<MaterialRenderFeature>()) {
 
-					MaterialBlockSet blocks(view);
-
 					cmdList->pushMarker("EarlyZ");
 
 					BeginPassParam param;
@@ -30,7 +29,7 @@ namespace Amuse {
 
 					cmdList->beginRenderPass(param);
 
-					feature->render(&view,cmdList, blocks, "EarlyZ");
+					feature->render("EarlyZ" ,&view,cmdList);
 
 					cmdList->endRenderPass();
 
@@ -70,8 +69,7 @@ namespace Amuse {
 
 					cmdList->beginRenderPass(param);
 
-					MaterialBlockSet blocks(view);
-					feature->render(&view,cmdList, blocks, "Opaque");
+					feature->render("Opaque" ,&view,cmdList);
 
 					cmdList->endRenderPass();
 
@@ -111,8 +109,7 @@ namespace Amuse {
 
 					cmdList->beginRenderPass(param);
 
-					MaterialBlockSet blocks(view);
-					feature->render(&view,cmdList, blocks, "Masked");
+					feature->render("Masked" ,&view,cmdList);
 
 					cmdList->endRenderPass();
 

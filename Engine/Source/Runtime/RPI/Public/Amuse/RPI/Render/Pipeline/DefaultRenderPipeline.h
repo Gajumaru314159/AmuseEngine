@@ -13,14 +13,14 @@ namespace Amuse {
 
 	//! @brief 標準的な GBuffer/Deferred/ImGui/Output を行う描画パイプライン
 	//! @ingroup AmuseRPI
-	class UniversalRenderPipeline : public RenderPipeline {
+	class DefaultRenderPipeline : public RenderPipeline {
 	public:
 		//! @brief 標準描画パイプラインを生成する
-		static Ref<UniversalRenderPipeline> Create() {
-			return new UniversalRenderPipeline();
+		static Ref<DefaultRenderPipeline> Create() {
+			return new DefaultRenderPipeline();
 		}
 	private:
-		UniversalRenderPipeline() {}
+		DefaultRenderPipeline() {}
 	public:
 		//! @brief 標準描画に必要な RenderFeature を登録する
 		void setup(RenderScene& scene, RenderFeatureSet& features) const override;

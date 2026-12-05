@@ -75,7 +75,7 @@ namespace Amuse {
 
 	private:
 		RenderScene& m_scene;
-		AnyContainer            m_container;
+		AnyContainer m_container;
 	};
 
 	template<class T>

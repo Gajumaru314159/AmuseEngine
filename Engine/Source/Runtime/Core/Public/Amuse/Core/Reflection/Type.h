@@ -55,6 +55,7 @@ namespace Amuse {
 	//! @endcond
 
 #define AMUSE_RTTI()	virtual Amuse::Type getType()const{return Amuse::Type::Get<std::remove_cv_t<std::remove_reference_t<decltype(*this)>>>();}
+#define AMUSE_RTTI2		AMUSE_RTTI();
 
 	//! @brief 型名と固定ハッシュでリフレクション対象の型を識別する。
 	//! @ingroup AmuseCore

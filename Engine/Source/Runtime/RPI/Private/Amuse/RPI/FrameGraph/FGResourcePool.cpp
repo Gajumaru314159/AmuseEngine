@@ -10,29 +10,33 @@
 #include <Amuse/RPI/FrameGraph/FGTexture.h>
 #include <Amuse/RPI/FrameGraph/FGBuffer.h>
 
-namespace std {
+namespace std
+{
 
-	template<>
-	struct hash<::Amuse::RenderTextureDesc> {
+	template <>
+	struct hash<::Amuse::RenderTextureDesc>
+	{
 		//! @brief レンダーテクスチャ定義のハッシュ値を計算する。
-		size_t operator()(const ::Amuse::RenderTextureDesc& desc) {
+		size_t operator()(const ::Amuse::RenderTextureDesc &desc)
+		{
 			return Amuse::Hash::Combine(
-				desc.format, 
-				desc.size.width, 
-				desc.size.height, 
-				desc.size.depth
-			);
+				desc.format,
+				desc.size.width,
+				desc.size.height,
+				desc.size.depth);
 		}
 	};
 
-	template<>
-	struct hash<::Amuse::BufferDesc> {
+	template <>
+	struct hash<::Amuse::BufferDesc>
+	{
 		//! @brief バッファ定義のハッシュ値を計算する。
-		size_t operator()(const ::Amuse::BufferDesc& desc) {
+		size_t operator()(const ::Amuse::BufferDesc &desc)
+		{
 			return Amuse::Hash::Combine(
 				Amuse::enum_cast(desc.state),
 				Amuse::enum_cast(desc.state),
-				desc.size, 
+				desc.size,
 				desc.stride,
 				Amuse::enum_cast(desc.flags.get_enum())
 			);
@@ -41,77 +45,99 @@ namespace std {
 
 }
 
+namespace Amuse
+{
 
-namespace Amuse {
-
-	FGResourcePool::FGResourcePool(::Amuse::Device& rhi)
+	FGResourcePool::FGResourcePool(::Amuse::Device &rhi)
 		: m_rhi(rhi)
 	{
 	}
 
-	void FGResourcePool::update() {
+	void FGResourcePool::update()
+	{
 
 		static const s32 s_idleFrame = 10;
 
-		for (auto& [hash, pool] : m_texturePools) {
-			for (auto& [texture, life] : pool) {
+		for (auto &[hash, pool] : m_texturePools)
+		{
+			for (auto &[texture, life] : pool)
+			{
 				life++;
 			}
-			for (auto itr = pool.begin(); itr != pool.end();) {
-				if (s_idleFrame < itr->life) {
+			for (auto itr = pool.begin(); itr != pool.end();)
+			{
+				if (s_idleFrame < itr->life)
+				{
 					itr = pool.erase(itr);
-				} else {
+				}
+				else
+				{
 					itr++;
 				}
 			}
 		}
 
-		for (auto& [hash, pool] : m_bufferPools) {
-			for (auto& [texture, life] : pool) {
+		for (auto &[hash, pool] : m_bufferPools)
+		{
+			for (auto &[texture, life] : pool)
+			{
 				life++;
 			}
-			for (auto itr = pool.begin(); itr != pool.end();) {
-				if (s_idleFrame < itr->life) {
+			for (auto itr = pool.begin(); itr != pool.end();)
+			{
+				if (s_idleFrame < itr->life)
+				{
 					itr = pool.erase(itr);
-				} else {
+				}
+				else
+				{
 					itr++;
 				}
 			}
 		}
-
 	}
 
-	auto FGResourcePool::createTexture(const FGTexture::Desc& desc) ->Ref<::Amuse::RenderTexture> {
+	auto FGResourcePool::createTexture(const FGTexture::Desc &desc) -> Ref<::Amuse::RenderTexture>
+	{
 		const auto hash = std::hash<FGTexture::Desc>{}(desc);
-		auto& pool = m_texturePools[hash];
-		if (pool.empty()) {
+		auto &pool = m_texturePools[hash];
+		if (pool.empty())
+		{
 			return RenderTexture::Create(desc);
-		} else {
+		}
+		else
+		{
 			auto resource = pool.back().resource;
 			resource->setName(desc.name);
 			pool.pop_back();
 			return resource;
 		}
 	}
-	auto FGResourcePool::createBuffer(const FGBuffer::Desc& desc) -> Ref<::Amuse::Buffer> {
+	auto FGResourcePool::createBuffer(const FGBuffer::Desc &desc) -> Ref<::Amuse::Buffer>
+	{
 		const auto hash = std::hash<FGBuffer::Desc>{}(desc);
-		auto& pool = m_bufferPools[hash];
-		if (pool.empty()) {
+		auto &pool = m_bufferPools[hash];
+		if (pool.empty())
+		{
 			return Buffer::Create(desc);
-		} else {
+		}
+		else
+		{
 			auto resource = pool.back().resource;
 			pool.pop_back();
 			return resource;
 		}
 	}
-	
-	void FGResourcePool::destroyTexture(const FGTexture::Desc& desc, const Ref<RenderTexture>& texture) {
+
+	void FGResourcePool::destroyTexture(const FGTexture::Desc &desc, const Ref<RenderTexture> &texture)
+	{
 		const auto h = std::hash<FGTexture::Desc>{}(desc);
-		m_texturePools[h].push_back({ texture, 0 });
+		m_texturePools[h].push_back({texture, 0});
 	}
-	void FGResourcePool::destroyBuffer(const FGBuffer::Desc& desc, const Ref<Buffer>& buffer) {
+	void FGResourcePool::destroyBuffer(const FGBuffer::Desc &desc, const Ref<Buffer> &buffer)
+	{
 		const auto h = std::hash<FGBuffer::Desc>{}(desc);
-		m_bufferPools[h].push_back({ buffer, 0 });
+		m_bufferPools[h].push_back({buffer, 0});
 	}
 
 }

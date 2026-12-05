@@ -68,9 +68,9 @@ namespace Amuse {
 	//! @brief 描画時に使用するマテリアルブロック一式
 	//! @ingroup AmuseRPI
 	struct MaterialBlockSet {
-		MaterialBlock* global = nullptr; //!< グローバルブロック
-		MaterialBlock* scene = nullptr; //!< シーンブロック
-		MaterialBlock* view = nullptr; //!< ビューブロック
+		MaterialBlock* global = nullptr; //!< グローバルブロック (グローバルなら不要？)
+		MaterialBlock* scene = nullptr; //!< シーンブロック (Featureが持っているので不要?)
+		MaterialBlock* view = nullptr; //!< ビューブロック (Viewがあるので不要?)
 		
 		//! @brief 空のブロックセットを生成する
 		MaterialBlockSet();

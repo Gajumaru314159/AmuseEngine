@@ -34,6 +34,9 @@ namespace Amuse {
             if (found == m_features.end())return nullptr;
             return found->second.get();
         }
+
+		auto begin() { return m_features.begin(); }
+		auto end() { return m_features.end(); }
     private:
         HashMap<Type, UPtr<RenderFeature>> m_features;
     };

@@ -51,15 +51,12 @@ namespace Amuse {
 		//! @brief 整数パラメータを設定する
 		void setInteger(StringView name, f32 value);
 
-		//! @brief 指定パスで使用する品質インデックスを計算する
-		s32 calcQualityIndex(StringView pass, s32 quality) const;
-
 		//! @brief  GPUリソースの事前生成
 		//! @details GPUリソースを事前生成しておくことで描画時のスパイクを回避することができます。
 		bool prepare(const Ref<Mesh>& mesh);
 
 		//! @brief 指定したメッシュサブセットの描画コマンドを記録する
-		void record(Ref<CommandList>& commandList, MaterialBlockSet& blocks, const Ref<Mesh>& mesh, s32 submesh, StringView pass, s32 quality = 0);
+		void record(Ref<CommandList>& commandList, MaterialBlockSet& blocks, const Ref<Mesh>& mesh, s32 submesh, StringView pass);
 
 		//! @brief マテリアル固有ブロックを取得する
 		auto& getBlock() { return m_block;}

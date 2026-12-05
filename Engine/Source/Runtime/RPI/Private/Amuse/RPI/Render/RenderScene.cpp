@@ -6,12 +6,14 @@
 #include <Amuse/RPI/Render/RenderFeature.h>
 #include <Amuse/RPI/Render/RenderScene.h>
 #include <Amuse/RPI/Render/RenderView.h>
+#include <Amuse/RPI/Render/Pipeline/DefaultRenderPipeline.h>
 
 namespace Amuse {
 
 	//! @brief      コンストラクタ
 	RenderScene::RenderScene() {
 		Graphics::Get()->addScene(this);
+		setPipeline(0, DefaultRenderPipeline::Create());
 	}
 
 	//! @brief      デストラクタ
@@ -83,6 +85,15 @@ namespace Amuse {
 		std::sort(m_views.begin(), m_views.end(), [](auto& a, auto& b) {
             return a->template get<RenderViewData>().priority < b->template get<RenderViewData>().priority;
         });
+
+		RenderFeature::UpdateContext context{
+			.scene = this,
+			.views = m_views
+		};
+
+		for (auto& [type, feature] : m_features) {
+			feature->update(context);
+		}
 
 		for (auto& [type,pipeline] : m_pipelines) {
 			pipeline->render(fg, *this);

@@ -3,9 +3,8 @@
 //! @author		Gajumaru
 //***********************************************************
 #include <Amuse/RPI/Mesh/Mesh.h>
-#include <Amuse/RPI/Material/MaterialManager.h>
 #include <Amuse/RPI/Material/Material.h>
-#include <Amuse/RHI/CommandList.h>
+#include <Amuse/RHI/Texture.h>
 #include <Amuse/RHI/Buffer.h>
 
 #include <Amuse/RPI/Mesh/MeshImport.h>
@@ -77,15 +76,15 @@ namespace Amuse {
 			{
 				auto code = File::ReadAllText("Assets/Shader/GraphicTest.hlsl");
 				AMUSE_ASSERT(code, "ファイル読み込み失敗");
-				MaterialPass& pass = desc.passes["Opaque"];
-				auto& shaders = pass.qualities.emplace_back();
+				auto& shaders = desc.passes.emplace_back();
+				shaders.name = "Opaque";
 				shaders.depthStencil.depth.enable = true;
 				shaders.depthStencil.depth.func = ComparisonFunc::GreaterEqual;
 				shaders.colors = { TextureFormat::RGBA8, TextureFormat::RGBA8, TextureFormat::RGBA8 };
 				shaders.depth = TextureFormat::D32;
 				shaders.vs = Shader::CompileVS(code.value());
 				shaders.ps = Shader::CompilePS(code.value());
-				shaders.inputLayout = {
+				shaders.layout = {
 					{Semantic::Position, ElementType::Float, 4},
 					{Semantic::Normal, ElementType::Float, 3},
 					{Semantic::Tangent, ElementType::Float, 3},
@@ -95,13 +94,13 @@ namespace Amuse {
 			{
 				auto code = File::ReadAllText("Assets/Shader/EarlyZ.hlsl");
 				AMUSE_ASSERT(code, "ファイル読み込み失敗");
-				MaterialPass& pass = desc.passes["EarlyZ"];
-				auto& shaders = pass.qualities.emplace_back();
+				auto& shaders = desc.passes.emplace_back();
+				shaders.name = "EarlyZ";
 				shaders.depthStencil.depth.enable = true;
 				shaders.depth = TextureFormat::D32;
 				shaders.vs = Shader::CompileVS(code.value());
 				shaders.ps = Shader::CompilePS(code.value());
-				shaders.inputLayout = { {Semantic::Position, ElementType::Float, 4} };
+				shaders.layout = { {Semantic::Position, ElementType::Float, 4} };
 			}
 			auto material = Material::Create(desc);
 			material->setMatrix("Matrix", Matrix::Identity);
@@ -128,108 +127,189 @@ namespace Amuse {
 			materials.push_back(material);
 		}
 
-		auto result = Mesh::Create();
-		result->lods.push_back(Detail::ImportMesh(*mesh));
-		result->materials = materials;
-		result->apply();
-		return result;
+		MeshBuilder builder;
+		builder.name = String(path);
+		builder.lods.push_back(Detail::ImportMesh(*mesh));
+		builder.materials = std::move(materials);
+		builder.bounds = builder.lods.front().bounds;
+		return builder.build();
 	}
 
-	//!	@brief			生成
-	Ref<Mesh> Mesh::Create() {
-		return new Mesh();
-	}
+	static Pair<Ref<VertexLayout>, Blob> CreateVertexLayoutAndBufferFromMeshLodBuilder(const MeshLodBuilder& lod) {
 
-	void Mesh::apply()
-	{
-		bounds.box = Box::Empty;
-
-		for (auto& lod : lods)
-		{
-			// source情報がありレイアウトが未設定の場合更新対象とする
-			if (lod.source && !lod.buffer.layout)
-			{
 #define ADD_ATTRIBUTE(member,semantic,type,dimension,index) \
-				if(!lod.source->member.empty()) { \
-					layoutDesc.attributes.emplace_back(semantic,layoutDesc.vertexStride,type,dimension,index);\
-					layoutDesc.vertexStride += sizeof(Vec4);\
-					vertexCount = std::max(vertexCount,lod.source->member.size());\
+			if(!lod.member.empty()) { \
+				layoutDesc.attributes.emplace_back(semantic,layoutDesc.vertexStride,type,dimension,index);\
+				layoutDesc.vertexStride += sizeof(Vec4);\
+			}
+
+		VertexLayoutDesc layoutDesc;
+		ADD_ATTRIBUTE(positions, Semantic::Position, ElementType::Float, 3, 0);
+		ADD_ATTRIBUTE(normals, Semantic::Normal, ElementType::Float, 3, 0);
+		ADD_ATTRIBUTE(binormals, Semantic::Binormal, ElementType::Float, 3, 0);
+		ADD_ATTRIBUTE(tangents, Semantic::Tangent, ElementType::Float, 3, 0);
+		ADD_ATTRIBUTE(uvs, Semantic::TexCoord, ElementType::Float, 2, 0);
+		ADD_ATTRIBUTE(colors, Semantic::Color, ElementType::Float, 4, 0);
+#undef ADD_ATTRIBUTE
+		
+		auto vertexCount = lod.positions.size();
+		auto stride = layoutDesc.vertexStride;
+
+		Blob vertexData(stride * vertexCount);
+		{
+			void* ptr = vertexData.data();
+
+			size_t offset = 0;
+
+#define			UPLOAD_ELEMENT(member)\
+				{\
+					using type = std::remove_const_t<decltype(lod.member)::value_type>;\
+					if (!lod.member.empty()) {\
+						if (lod.member.size() != vertexCount) {\
+							LOG_WARNING("{}の頂点数が一致していません", #member);\
+						} else {\
+							for (size_t i = 0; i < vertexCount; ++i) { \
+								*GetOffsetPtr<type>(ptr, i * stride  + offset) = lod.member[i]; \
+							}\
+						}\
+						offset+=sizeof(Vec4);\
+					}\
 				}
 
-				size_t vertexCount = 0;
-				VertexLayoutDesc layoutDesc;
-				ADD_ATTRIBUTE(positions	, Semantic::Position, ElementType::Float, 3, 0);
-				ADD_ATTRIBUTE(normals	, Semantic::Normal	, ElementType::Float, 3, 0);
-				ADD_ATTRIBUTE(binormals , Semantic::Binormal, ElementType::Float, 3, 0);
-				ADD_ATTRIBUTE(tangents	, Semantic::Tangent	, ElementType::Float, 3, 0);
-				ADD_ATTRIBUTE(uvs		, Semantic::TexCoord, ElementType::Float, 2, 0);
-				ADD_ATTRIBUTE(colors	, Semantic::Color	, ElementType::Float, 4, 0);
-#undef ADD_ATTRIBUTE
-
-				BufferDesc vertexDesc = BufferDesc::Vertex<s32>(0);
-				vertexDesc.stride = layoutDesc.vertexStride;
-				vertexDesc.size = vertexDesc.stride * lod.source->positions.size();
-
-
-				lod.buffer.layout = VertexLayout::Create(layoutDesc);
-				lod.buffer.indices = Buffer::Create(BufferDesc::Index<u32>(lod.source->indices.size()), lod.source->indices);
-				lod.buffer.vertices = Buffer::Create(vertexDesc);
-				lod.buffer.vertices->update(
-					[&](void* ptr) {
-
-						size_t offset = 0;
-
-#define					UPLOAD_ELEMENT(member)\
-						{\
-							using type = std::remove_const_t<decltype(lod.source->member)::value_type>;\
-							if (!lod.source->member.empty()) {\
-								if (lod.source->member.size() != vertexCount) {\
-									LOG_WARNING("{}の頂点数が一致していません", #member);\
-								} else {\
-									for (size_t i = 0; i < vertexCount; ++i) { \
-										*GetOffsetPtr<type>(ptr, i * vertexDesc.stride  + offset) = lod.source->member[i]; \
-									}\
-								}\
-								offset+=sizeof(Vec4);\
-							}\
-						}
-
-						UPLOAD_ELEMENT(positions);
-						UPLOAD_ELEMENT(normals);
-						UPLOAD_ELEMENT(binormals);
-						UPLOAD_ELEMENT(tangents);
-						UPLOAD_ELEMENT(uvs);
-						UPLOAD_ELEMENT(colors);
+			UPLOAD_ELEMENT(positions);
+			UPLOAD_ELEMENT(normals);
+			UPLOAD_ELEMENT(binormals);
+			UPLOAD_ELEMENT(tangents);
+			UPLOAD_ELEMENT(uvs);
+			UPLOAD_ELEMENT(colors);
 
 #undef UPLOAD_ELEMENT
+		}
+
+		return {VertexLayout::Create(layoutDesc), vertexData};
+	}
+
+	Mesh::Mesh(MeshBuilder& builder) {
+		m_materials = std::move(builder.materials);
+		m_bounds = builder.bounds;
+
+		for (auto& lod : builder.lods) {
+
+			if (lod.layout) {
+
+				m_lods.emplace_back(
+					MeshLod{
+						.layout = lod.layout,
+						.vertices = MeshPool::Instance().vertices.allocate(lod.packed),
+						.indices = MeshPool::Instance().indices.allocate(lod.indices),
+						.bounds = lod.bounds,
+						.sections = std::move(lod.sections),
+						.source = nullptr
 					}
 				);
 
+			} else {
 
-				lod.bounds.box = Box::Empty;
-				for (auto& vertex : lod.source->positions) {
-					lod.bounds.box += vertex;
-				}
+				auto [layout, vertices] = CreateVertexLayoutAndBufferFromMeshLodBuilder(lod);
 
-				// TODO SphereBoundsも計算する
+				m_lods.emplace_back(
+					MeshLod{
+						.layout = layout,
+						.vertices = MeshPool::Instance().vertices.allocate(vertices),
+						.indices = MeshPool::Instance().indices.allocate(lod.indices),
+						.bounds = lod.bounds.empty() ? Amuse::Box(lod.positions) : lod.bounds,
+						.sections = std::move(lod.sections),
+						.source = lod.accessable ? std::make_unique<MeshLodSource>(
+							MeshLodSource{
+								.positions = std::move(lod.positions),
+								.normals = std::move(lod.normals),
+								.binormals = std::move(lod.binormals),
+								.tangents = std::move(lod.tangents),
+								.uvs = std::move(lod.uvs),
+								.colors = std::move(lod.colors),
+								.indices = std::move(lod.indices)
+							}
+						) : nullptr
+					}
+				);
 
-				if (!lod.bKeepSource) {
-					lod.source.reset();
-				}
 			}
 
-			bounds.box += lod.bounds.box.min();
-			bounds.box += lod.bounds.box.max();
 		}
+
+		if (builder.bounds.empty()) {
+			for (auto& lod : m_lods) {
+				m_bounds += lod.bounds.min();
+				m_bounds += lod.bounds.max();
+			}
+		}
+
 	}
 
-	void Mesh::clearSources()
+
+	Ref<Mesh> MeshBuilder::build() {
+		return new Mesh(*this);
+	}
+
+	void MeshBuilder::clear() {
+		name.clear();
+		lods.clear();
+		materials.clear();
+		bounds = Amuse::Box{};
+	}	
+
+	Mesh::~Mesh()
 	{
-		for (auto& lod : lods)
-		{
-			lod.source = {};
-			lod.buffer = {};
+		auto& pool = MeshPool::Instance();
+		for (auto& lod : m_lods) {
+			pool.vertices.deallocate(lod.vertices);
+			pool.indices.deallocate(lod.indices);
 		}
 	}
 
+
+	Ref<Mesh> MeshBuilder::CreateBox(const Ref<Material>& material, Vec3 scale) {
+
+		scale *= 0.5f;
+
+		//     7────────6
+		//    /│       /│
+		//   / │      / │
+		//  4────────5  │
+		//  │  3─────│──2
+		//  │ /      │ /
+		//  │/       │/
+		//  0────────1
+		MeshBuilder builder{
+			.name = "Cube",
+			.lods {{
+				.positions {
+					{-scale.x,-scale.y,-scale.z}, // 0
+					{+scale.x,-scale.y,-scale.z}, // 1
+					{+scale.x,-scale.y,+scale.z}, // 2
+					{-scale.x,-scale.y,+scale.z}, // 3
+					{-scale.x,+scale.y,-scale.z}, // 4
+					{+scale.x,+scale.y,-scale.z}, // 5
+					{+scale.x,+scale.y,+scale.z}, // 6
+					{-scale.x,+scale.y,+scale.z}, // 7
+				},
+				.indices {
+					3,7,4, 3,4,0, // -X
+					1,5,6, 1,6,2, // +X
+					0,4,5, 0,5,1, // -Y
+					2,6,7, 2,7,3, // +Y
+					0,1,2, 0,2,3, // -Z
+					4,7,6, 4,6,5, // +Z
+				},
+				.sections {
+					{ 0, 0, 36, 0 }
+				},
+			}},
+			.materials {
+				material
+			}
+		};
+
+		return builder.build();
+	}
 }

@@ -28,12 +28,10 @@ namespace Amuse {
 		//! @brief ルートシグネチャを取得する
 		const Ref<RootSignature>& getRootSignature()const { return m_signature; }
 
-		//! @brief 指定パスで使用する品質インデックスを計算する
-		s32 calcQualityIndex(StringView pass, s32 quality) const;
 		//! @brief 頂点レイアウトに対応するパイプラインを事前生成する
 		bool prepare(const Ref<VertexLayout>& layout);
 		//! @brief 頂点レイアウトとパスに対応するパイプラインを取得する
-		Ref<PipelineState> getPipeline(const Ref<VertexLayout>& layout, StringView pass, s32 quality);
+		Ref<PipelineState> getPipeline(const Ref<VertexLayout>& layout, StringView pass);
 
 	private:
 		MaterialShader(const MaterialShaderDesc& desc);
@@ -42,24 +40,25 @@ namespace Amuse {
 		//! @ingroup AmuseRPI
 		struct PipelineKey {
 			String pass;
-			s32 qualityIndex;
 			Ref<VertexLayout> layout;
-			bool operator==(const PipelineKey& rhs)const { return pass == rhs.pass && qualityIndex == rhs.qualityIndex && layout == rhs.layout; }
+			bool operator==(const PipelineKey& rhs)const { return pass == rhs.pass && layout == rhs.layout; }
 			bool operator!=(const PipelineKey& rhs)const { return !(*this == rhs); }
 		};
 		//! @ingroup AmuseRPI
 		struct PipelineKeyHasher {
 			size_t operator()(const PipelineKey& v)const
 			{
-				return std::hash<decltype(v.pass)>{}(v.pass) ^ std::hash<decltype(v.qualityIndex)>{}(v.qualityIndex) ^ (size_t)(v.layout.get());
+				return std::hash<decltype(v.pass)>{}(v.pass) ^ (size_t)(v.layout.get());
 			}
 		};
 		using PipelineMap = HashMap<PipelineKey, Ref<PipelineState>, PipelineKeyHasher>;
 
-		Ref<PipelineState> createPipeline(const PipelineKey& key, const ShaderSet& shaders, const Ref<VertexLayout>& vertexLayout);
+		Ref<PipelineState> createPipeline(const PipelineKey& key, const MaterialShaderPass& pass, const Ref<VertexLayout>& vertexLayout);
 
 	private:
-		MaterialShaderDesc		m_desc;
+		MaterialShaderDesc	m_desc;
+		Map<String, s32,std::less<>> m_passMap;
+
 		MaterialBlockDesc	m_blockDesc;
 		Ref<RootSignature>  m_signature;
 

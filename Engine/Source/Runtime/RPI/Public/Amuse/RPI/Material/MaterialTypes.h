@@ -9,10 +9,6 @@
 
 namespace Amuse {
 
-	//! @brief 頂点レイアウト識別子
-	//! @ingroup AmuseRPI
-	enum class VertexLayoutId : s32 {};
-
 	//! @brief マテリアルプロパティ種別
 	enum class MaterialPropertyType {
 		Texture,
