@@ -159,10 +159,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/db7/group__
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアルのパラメーターを管理するクラス  <a href="../../d4/d9d/class_amuse_1_1_material_block.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:InputLayout" id="r_InputLayout"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d4/d27/struct_amuse_1_1_input_layout.html">InputLayout</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">頂点属性  <a href="../../d4/d27/struct_amuse_1_1_input_layout.html#details">[詳解]</a><br /></td></tr>
-<tr class="memitem:ShaderSet" id="r_ShaderSet"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d7/d3a/struct_amuse_1_1_shader_set.html">ShaderSet</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアルパスの品質別シェーダ設定  <a href="../../d7/d3a/struct_amuse_1_1_shader_set.html#details">[詳解]</a><br /></td></tr>
-<tr class="memitem:MaterialPass" id="r_MaterialPass"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d5/d52/struct_amuse_1_1_material_pass.html">MaterialPass</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアルの描画パス設定  <a href="../../d5/d52/struct_amuse_1_1_material_pass.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MaterialShaderPass" id="r_MaterialShaderPass"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../dd/d2b/struct_amuse_1_1_material_shader_pass.html">MaterialShaderPass</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアルパスの品質別シェーダ設定  <a href="../../dd/d2b/struct_amuse_1_1_material_shader_pass.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:MaterialShaderDesc" id="r_MaterialShaderDesc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d2/d56/struct_amuse_1_1_material_shader_desc.html">MaterialShaderDesc</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアル定義  <a href="../../d2/d56/struct_amuse_1_1_material_shader_desc.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:MaterialPropertiesDesc" id="r_MaterialPropertiesDesc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d2/d24/struct_amuse_1_1_material_properties_desc.html">MaterialPropertiesDesc</a></td></tr>
@@ -181,16 +179,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/db7/group__
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">描画時に使用するマテリアルブロック一式  <a href="../../d4/dd1/struct_amuse_1_1_material_block_set.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:MaterialValuePropertyDesc" id="r_MaterialValuePropertyDesc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../db/db6/struct_amuse_1_1_material_value_property_desc.html">MaterialValuePropertyDesc</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアル値プロパティの配置情報  <a href="../../db/db6/struct_amuse_1_1_material_value_property_desc.html#details">[詳解]</a><br /></td></tr>
-<tr class="memitem:MeshLodBuffer" id="r_MeshLodBuffer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d4/d49/struct_amuse_1_1_mesh_lod_buffer.html">MeshLodBuffer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュ LOD の GPU バッファ  <a href="../../d4/d49/struct_amuse_1_1_mesh_lod_buffer.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MeshSectionDesc" id="r_MeshSectionDesc"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../df/df1/struct_amuse_1_1_mesh_section_desc.html">MeshSectionDesc</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュ生成時の描画セクション定義  <a href="../../df/df1/struct_amuse_1_1_mesh_section_desc.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:MeshLodSource" id="r_MeshLodSource"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d2/df5/struct_amuse_1_1_mesh_lod_source.html">MeshLodSource</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュ LOD の CPU 側頂点ソース  <a href="../../d2/df5/struct_amuse_1_1_mesh_lod_source.html#details">[詳解]</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CPUアクセス可能なメッシュデータ  <a href="../../d2/df5/struct_amuse_1_1_mesh_lod_source.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:MeshSection" id="r_MeshSection"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d2/dde/struct_amuse_1_1_mesh_section.html">MeshSection</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュ内のマテリアル割り当て範囲  <a href="../../d2/dde/struct_amuse_1_1_mesh_section.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:MeshLod" id="r_MeshLod"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d1/d5a/struct_amuse_1_1_mesh_lod.html">MeshLod</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュの LOD データ  <a href="../../d1/d5a/struct_amuse_1_1_mesh_lod.html#details">[詳解]</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成済みメッシュの LOD データ  <a href="../../d1/d5a/struct_amuse_1_1_mesh_lod.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:Mesh" id="r_Mesh"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d95/class_amuse_1_1_mesh.html">Mesh</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">描画用メッシュリソース  <a href="../../d3/d95/class_amuse_1_1_mesh.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MeshLodBuilder" id="r_MeshLodBuilder"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d5/d4c/struct_amuse_1_1_mesh_lod_builder.html">MeshLodBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュLODデータ構築ヘルパー  <a href="../../d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MeshBuilder" id="r_MeshBuilder"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d51/struct_amuse_1_1_mesh_builder.html">MeshBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュデータ構築ヘルパー  <a href="../../d3/d51/struct_amuse_1_1_mesh_builder.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MeshBuffer" id="r_MeshBuffer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html">MeshBuffer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュプール内の割り当て範囲  <a href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MeshBufferAllocator" id="r_MeshBufferAllocator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html">MeshBufferAllocator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュ用共有 GPU バッファのアロケータ  <a href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:MeshPool" id="r_MeshPool"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../de/d80/class_amuse_1_1_mesh_pool.html">MeshPool</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">メッシュ用共有 GPU バッファプール  <a href="../../de/d80/class_amuse_1_1_mesh_pool.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:CameraRenderFeature" id="r_CameraRenderFeature"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../da/d67/class_amuse_1_1_camera_render_feature.html">CameraRenderFeature</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">マテリアル描画機能  <a href="../../da/d67/class_amuse_1_1_camera_render_feature.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:ImGuiRenderFeature" id="r_ImGuiRenderFeature"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d4/d89/class_amuse_1_1_im_gui_render_feature.html">ImGuiRenderFeature</a></td></tr>
@@ -261,10 +269,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/db7/group__
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">最終カラーをスワップチェーンまたはテクスチャへ出力するパス  <a href="../../d0/d86/class_amuse_1_1_output_pass.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:OutputPass_3A_3AOutput" id="r_OutputPass_3A_3AOutput"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="../../d3/d12/struct_amuse_1_1_output_pass_1_1_output.html">OutputPass::Output</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../d0/d86/class_amuse_1_1_output_pass.html" title="最終カラーをスワップチェーンまたはテクスチャへ出力するパス">OutputPass</a> の出力リソース  <a href="../../d3/d12/struct_amuse_1_1_output_pass_1_1_output.html#details">[詳解]</a><br /></td></tr>
+<tr class="memitem:DefaultRenderPipeline" id="r_DefaultRenderPipeline"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d4/d89/class_amuse_1_1_default_render_pipeline.html">DefaultRenderPipeline</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">標準的な GBuffer/Deferred/ImGui/Output を行う描画パイプライン  <a href="../../d4/d89/class_amuse_1_1_default_render_pipeline.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:ImGuiRenderPipeline" id="r_ImGuiRenderPipeline"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d4/ddd/class_amuse_1_1_im_gui_render_pipeline.html">ImGuiRenderPipeline</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ImGui 表示用の描画パイプライン  <a href="../../d4/ddd/class_amuse_1_1_im_gui_render_pipeline.html#details">[詳解]</a><br /></td></tr>
-<tr class="memitem:UniversalRenderPipeline" id="r_UniversalRenderPipeline"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d8/d38/class_amuse_1_1_universal_render_pipeline.html">UniversalRenderPipeline</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">標準的な GBuffer/Deferred/ImGui/Output を行う描画パイプライン  <a href="../../d8/d38/class_amuse_1_1_universal_render_pipeline.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:RenderFeature" id="r_RenderFeature"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../df/de6/class_amuse_1_1_render_feature.html">RenderFeature</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">描画機能  <a href="../../df/de6/class_amuse_1_1_render_feature.html#details">[詳解]</a><br /></td></tr>
 <tr class="memitem:RenderPass" id="r_RenderPass"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../d0/d61/class_amuse_1_1_render_pass.html">RenderPass</a></td></tr>
@@ -288,8 +296,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/db7/group__
 , <b>Dummy</b>
  }</td></tr>
 <tr class="memdesc:ga5f4e50fa3321f68dc9d3dcba85ee4060"><td class="mdescLeft">&#160;</td><td class="mdescRight">FrameGraphで使用されるリソースの種類 <br /></td></tr>
-<tr class="memitem:ga0b9818fa7e1385f219224e19c3e95a71" id="r_ga0b9818fa7e1385f219224e19c3e95a71"><td class="memItemLeft"><a id="ga0b9818fa7e1385f219224e19c3e95a71" name="ga0b9818fa7e1385f219224e19c3e95a71"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga0b9818fa7e1385f219224e19c3e95a71">VertexLayoutId</a> : s32 </td></tr>
-<tr class="memdesc:ga0b9818fa7e1385f219224e19c3e95a71"><td class="mdescLeft">&#160;</td><td class="mdescRight">頂点レイアウト識別子 <br /></td></tr>
 <tr class="memitem:ga8741375d30175cb44a9f774440fecf15" id="r_ga8741375d30175cb44a9f774440fecf15"><td class="memItemLeft"><a id="ga8741375d30175cb44a9f774440fecf15" name="ga8741375d30175cb44a9f774440fecf15"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga8741375d30175cb44a9f774440fecf15">MeshCommandType</a> { <b>Add</b>
 , <b>Remove</b>
 , <b>Update</b>

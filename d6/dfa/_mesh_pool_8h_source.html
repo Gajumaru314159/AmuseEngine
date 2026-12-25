@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AmuseEngine: Runtime/RPI/Public/Amuse/RPI/Mesh/MeshPool.h ソースファイル</title>
+<link rel="icon" href="../../logo.png" type="image/x-icon" />
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../codefolding.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+<link href="../../doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="../../style.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="../../header.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">AmuseEngine
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 構築: Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('../../',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="検索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('d6/dfa/_mesh_pool_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">読み取り中…</div>
+<div class="SRStatus" id="Searching">検索中…</div>
+<div class="SRStatus" id="NoMatches">一致する文字列を見つけられません</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">MeshPool.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//***********************************************************</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//***********************************************************</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;Amuse/Core/Allocator/Utility/SpanAllocator.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;Amuse/Core/Misc/BlobView.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;Amuse/RHI/Buffer.h&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span>Amuse {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html">   14</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html">MeshBuffer</a></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#ab172e7d7e98bb14588d5773466c01f8e">   16</a></span>        s32 <a class="code hl_variable" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#ab172e7d7e98bb14588d5773466c01f8e">start</a> = 0; </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#a5ed6a33517b5da4581aa464a62c8536a">   17</a></span>        s32 <a class="code hl_variable" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#a5ed6a33517b5da4581aa464a62c8536a">size</a> = 0; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    };</div>
+</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html">   22</a></span>    <span class="keyword">class </span><a class="code hl_function" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#af11464def3a8be744d9d8d4a6eb49575">MeshBufferAllocator</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#af11464def3a8be744d9d8d4a6eb49575">   26</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#af11464def3a8be744d9d8d4a6eb49575">MeshBufferAllocator</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../df/d6d/struct_amuse_1_1_buffer_desc.html">BufferDesc</a>&amp; desc);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a0de30e9ae6d6fe8d9b5ca7f065102875">   29</a></span>        <a class="code hl_struct" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html">MeshBuffer</a> <a class="code hl_function" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a0de30e9ae6d6fe8d9b5ca7f065102875">allocate</a>(<a class="code hl_class" href="../../da/d45/class_amuse_1_1_blob_view.html">BlobView</a> data);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a6d668e37e63c5adabcde87757a173162">   32</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a6d668e37e63c5adabcde87757a173162">deallocate</a>(<a class="code hl_struct" href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html">MeshBuffer</a>&amp; allocation);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a1692feb5f344173944c891241a13a74b">   35</a></span>        <span class="keyword">const</span> <a class="code hl_class" href="../../de/d8b/class_amuse_1_1_ref.html">Ref&lt;Buffer&gt;</a>&amp; <a class="code hl_function" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a1692feb5f344173944c891241a13a74b">getBuffer</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_buffer; }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <a class="code hl_class" href="../../d6/d50/class_amuse_1_1_span_allocator.html">SpanAllocator</a> m_allocator;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <a class="code hl_class" href="../../d7/d26/class_amuse_1_1_blob.html">Blob</a> m_data;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <a class="code hl_class" href="../../de/d8b/class_amuse_1_1_ref.html">Ref&lt;Buffer&gt;</a> m_buffer;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <a class="code hl_struct" href="../../df/d6d/struct_amuse_1_1_buffer_desc.html">BufferDesc</a> m_desc;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    };</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool.html">   46</a></span>    <span class="keyword">class </span><a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">MeshPool</a></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool_ab5b8669d587dba670404e9935e858435.html#ab5b8669d587dba670404e9935e858435">   51</a></span>        <span class="keyword">static</span> <a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">MeshPool</a>* <a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool_ab5b8669d587dba670404e9935e858435.html#ab5b8669d587dba670404e9935e858435">Get</a>() noexcept;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool_add17cd37c7989991a0535a98143df3f8.html#add17cd37c7989991a0535a98143df3f8">   55</a></span>        static <a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">MeshPool</a>&amp; <a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool_add17cd37c7989991a0535a98143df3f8.html#add17cd37c7989991a0535a98143df3f8">Instance</a>() noexcept;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">   58</a></span>        <a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">MeshPool</a>();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool.html#abd31fddc0a8d853d2d23848a63977e6a">   61</a></span>        ~<a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">MeshPool</a>();</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    public:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a4120d72f2c31e52e7e2e6006e6bdf29c">   64</a></span>        <a class="code hl_class" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html">MeshBufferAllocator</a> <a class="code hl_variable" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a4120d72f2c31e52e7e2e6006e6bdf29c">vertices</a>; </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a67f4681d310decb6f0eb8d6f6988322f">   65</a></span>        <a class="code hl_class" href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html">MeshBufferAllocator</a> <a class="code hl_variable" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a67f4681d310decb6f0eb8d6f6988322f">indices</a>; </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    private:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        static <a class="code hl_function" href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">MeshPool</a>* s_instance;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    };</div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}</div>
+<div class="ttc" id="aclass_amuse_1_1_blob_html"><div class="ttname"><a href="../../d7/d26/class_amuse_1_1_blob.html">Amuse::Blob</a></div><div class="ttdoc">バイナリデータ(Binary Large Object)</div><div class="ttdef"><b>Definition</b> Blob.h:14</div></div>
+<div class="ttc" id="aclass_amuse_1_1_blob_view_html"><div class="ttname"><a href="../../da/d45/class_amuse_1_1_blob_view.html">Amuse::BlobView</a></div><div class="ttdoc">バイナリデータビュー(Binary Large Object View)</div><div class="ttdef"><b>Definition</b> BlobView.h:14</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_buffer_allocator_html"><div class="ttname"><a href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html">Amuse::MeshBufferAllocator</a></div><div class="ttdoc">メッシュ用共有 GPU バッファのアロケータ</div><div class="ttdef"><b>Definition</b> MeshPool.h:23</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_buffer_allocator_html_a0de30e9ae6d6fe8d9b5ca7f065102875"><div class="ttname"><a href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a0de30e9ae6d6fe8d9b5ca7f065102875">Amuse::MeshBufferAllocator::allocate</a></div><div class="ttdeci">MeshBuffer allocate(BlobView data)</div><div class="ttdoc">データを格納する範囲を割り当てる</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_buffer_allocator_html_a1692feb5f344173944c891241a13a74b"><div class="ttname"><a href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a1692feb5f344173944c891241a13a74b">Amuse::MeshBufferAllocator::getBuffer</a></div><div class="ttdeci">const Ref&lt; Buffer &gt; &amp; getBuffer() const</div><div class="ttdoc">共有 GPU バッファを取得する</div><div class="ttdef"><b>Definition</b> MeshPool.h:35</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_buffer_allocator_html_a6d668e37e63c5adabcde87757a173162"><div class="ttname"><a href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a6d668e37e63c5adabcde87757a173162">Amuse::MeshBufferAllocator::deallocate</a></div><div class="ttdeci">void deallocate(MeshBuffer &amp;allocation)</div><div class="ttdoc">割り当て済み範囲を解放する</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_buffer_allocator_html_af11464def3a8be744d9d8d4a6eb49575"><div class="ttname"><a href="../../d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#af11464def3a8be744d9d8d4a6eb49575">Amuse::MeshBufferAllocator::MeshBufferAllocator</a></div><div class="ttdeci">MeshBufferAllocator(const BufferDesc &amp;desc)</div><div class="ttdoc">バッファ定義を指定して生成する</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_pool_ab5b8669d587dba670404e9935e858435_html_ab5b8669d587dba670404e9935e858435"><div class="ttname"><a href="../../de/d80/class_amuse_1_1_mesh_pool_ab5b8669d587dba670404e9935e858435.html#ab5b8669d587dba670404e9935e858435">Amuse::MeshPool::Get</a></div><div class="ttdeci">static MeshPool * Get() noexcept</div><div class="ttdoc">シングルトンインスタンスを取得する</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_pool_add17cd37c7989991a0535a98143df3f8_html_add17cd37c7989991a0535a98143df3f8"><div class="ttname"><a href="../../de/d80/class_amuse_1_1_mesh_pool_add17cd37c7989991a0535a98143df3f8.html#add17cd37c7989991a0535a98143df3f8">Amuse::MeshPool::Instance</a></div><div class="ttdeci">static MeshPool &amp; Instance() noexcept</div><div class="ttdoc">シングルトンインスタンスを取得する</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_pool_html_a4120d72f2c31e52e7e2e6006e6bdf29c"><div class="ttname"><a href="../../de/d80/class_amuse_1_1_mesh_pool.html#a4120d72f2c31e52e7e2e6006e6bdf29c">Amuse::MeshPool::vertices</a></div><div class="ttdeci">MeshBufferAllocator vertices</div><div class="ttdoc">共有頂点バッファ</div><div class="ttdef"><b>Definition</b> MeshPool.h:64</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_pool_html_a611b7211da77d9cdd3a1f4eddb1bea5c"><div class="ttname"><a href="../../de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c">Amuse::MeshPool::MeshPool</a></div><div class="ttdeci">MeshPool()</div><div class="ttdoc">コンストラクタ</div></div>
+<div class="ttc" id="aclass_amuse_1_1_mesh_pool_html_a67f4681d310decb6f0eb8d6f6988322f"><div class="ttname"><a href="../../de/d80/class_amuse_1_1_mesh_pool.html#a67f4681d310decb6f0eb8d6f6988322f">Amuse::MeshPool::indices</a></div><div class="ttdeci">MeshBufferAllocator indices</div><div class="ttdoc">共有インデックスバッファ</div><div class="ttdef"><b>Definition</b> MeshPool.h:65</div></div>
+<div class="ttc" id="aclass_amuse_1_1_ref_html"><div class="ttname"><a href="../../de/d8b/class_amuse_1_1_ref.html">Amuse::Ref</a></div><div class="ttdoc">RefObject 用スマートポインタ</div><div class="ttdef"><b>Definition</b> Ref.h:66</div></div>
+<div class="ttc" id="aclass_amuse_1_1_span_allocator_html"><div class="ttname"><a href="../../d6/d50/class_amuse_1_1_span_allocator.html">Amuse::SpanAllocator</a></div><div class="ttdoc">連続した整数範囲を管理するスパンアロケータ</div><div class="ttdef"><b>Definition</b> SpanAllocator.h:17</div></div>
+<div class="ttc" id="astruct_amuse_1_1_buffer_desc_html"><div class="ttname"><a href="../../df/d6d/struct_amuse_1_1_buffer_desc.html">Amuse::BufferDesc</a></div><div class="ttdoc">バッファ定義</div><div class="ttdef"><b>Definition</b> BufferDesc.h:88</div></div>
+<div class="ttc" id="astruct_amuse_1_1_mesh_buffer_html"><div class="ttname"><a href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html">Amuse::MeshBuffer</a></div><div class="ttdoc">メッシュプール内の割り当て範囲</div><div class="ttdef"><b>Definition</b> MeshPool.h:15</div></div>
+<div class="ttc" id="astruct_amuse_1_1_mesh_buffer_html_a5ed6a33517b5da4581aa464a62c8536a"><div class="ttname"><a href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#a5ed6a33517b5da4581aa464a62c8536a">Amuse::MeshBuffer::size</a></div><div class="ttdeci">s32 size</div><div class="ttdoc">バッファ内のサイズ</div><div class="ttdef"><b>Definition</b> MeshPool.h:17</div></div>
+<div class="ttc" id="astruct_amuse_1_1_mesh_buffer_html_ab172e7d7e98bb14588d5773466c01f8e"><div class="ttname"><a href="../../d3/d6b/struct_amuse_1_1_mesh_buffer.html#ab172e7d7e98bb14588d5773466c01f8e">Amuse::MeshBuffer::start</a></div><div class="ttdeci">s32 start</div><div class="ttdoc">バッファ内の開始バイト</div><div class="ttdef"><b>Definition</b> MeshPool.h:16</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>Runtime</b></li><li class="navelem"><b>RPI</b></li><li class="navelem"><b>Public</b></li><li class="navelem"><b>Amuse</b></li><li class="navelem"><b>RPI</b></li><li class="navelem"><b>Mesh</b></li><li class="navelem"><b>MeshPool.h</b></li>
+    <li class="footer">構築: <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -68,7 +68,7 @@ var group___amuse_r_p_i =
       [ "value", "d1/dbe/struct_amuse_1_1_f_g_resource.html#a41cda9fd475265935928b621c55a591d", null ]
     ] ],
     [ "Graphics", "d7/df8/class_amuse_1_1_graphics.html", [
-      [ "Graphics", "d7/df8/class_amuse_1_1_graphics.html#a362fec10428cdbc5ab3eaf43ff4be62b", null ],
+      [ "Graphics", "d7/df8/class_amuse_1_1_graphics.html#a52cf5bab4deaa029f22352ab44da9abb", null ],
       [ "~Graphics", "d7/df8/class_amuse_1_1_graphics.html#a6822b013923c974b1dde915948dd1d34", null ],
       [ "addScene", "d7/df8/class_amuse_1_1_graphics_a6d4a849f3f80b8907cb8a5a753672a4f.html#a6d4a849f3f80b8907cb8a5a753672a4f", null ],
       [ "beginForParallel", "d7/df8/class_amuse_1_1_graphics.html#af2e3cc3fae42369302203e658ca58d1a", null ],
@@ -81,7 +81,6 @@ var group___amuse_r_p_i =
       [ "wait", "d7/df8/class_amuse_1_1_graphics.html#aa3b21853f890838c88d047d6c2786917", null ]
     ] ],
     [ "Material", "d0/dfb/class_amuse_1_1_material.html", [
-      [ "calcQualityIndex", "d0/dfb/class_amuse_1_1_material.html#ad9575e034745920530644914ba1c2a3a", null ],
       [ "getBlock", "d0/dfb/class_amuse_1_1_material.html#ab317be1fee24f00de0dd03e95987f11b", null ],
       [ "getDesc", "d0/dfb/class_amuse_1_1_material.html#a3224a6ad98463484f20308c49e3f02df", null ],
       [ "getShader", "d0/dfb/class_amuse_1_1_material.html#a5bdc0363f2d27f7330a200a79dc6d145", null ],
@@ -93,7 +92,7 @@ var group___amuse_r_p_i =
       [ "hasTexture", "d0/dfb/class_amuse_1_1_material.html#a06ab549699ba39d16137d4150c54c9d6", null ],
       [ "hasVector", "d0/dfb/class_amuse_1_1_material.html#a0b03fa0758582f54fe02df2d6e378fae", null ],
       [ "prepare", "d0/dfb/class_amuse_1_1_material_a91d9302f4aa7d1beab1d829f75d541f0.html#a91d9302f4aa7d1beab1d829f75d541f0", null ],
-      [ "record", "d0/dfb/class_amuse_1_1_material.html#af9266af7c36f1acccdbdd54c2c18ac56", null ],
+      [ "record", "d0/dfb/class_amuse_1_1_material.html#ac1490d4e745271048f2fc87414609e0f", null ],
       [ "setBuffer", "d0/dfb/class_amuse_1_1_material.html#abda89543d7139fb6275b5b559d0b5535", null ],
       [ "setInteger", "d0/dfb/class_amuse_1_1_material.html#a7276fe016e49e6453b4d78c26c3a6d66", null ],
       [ "setMatrix", "d0/dfb/class_amuse_1_1_material.html#a14d99867a309636edd781e560877c155", null ],
@@ -138,27 +137,26 @@ var group___amuse_r_p_i =
       [ "semantic", "d4/d27/struct_amuse_1_1_input_layout.html#aa54a7f19f04324c8841844c592d1b3f3", null ],
       [ "type", "d4/d27/struct_amuse_1_1_input_layout.html#a84b8bd0a73fb93c91e9628eb4d0856d4", null ]
     ] ],
-    [ "ShaderSet", "d7/d3a/struct_amuse_1_1_shader_set.html", [
-      [ "blend", "d7/d3a/struct_amuse_1_1_shader_set.html#a8403e75faecda5523014a600e6e3c5b8", null ],
-      [ "colors", "d7/d3a/struct_amuse_1_1_shader_set.html#aea84a0bc5e5cae87cb161d9992b29a9a", null ],
-      [ "depth", "d7/d3a/struct_amuse_1_1_shader_set.html#ad53ed8bf2e2311361591640352019b4f", null ],
-      [ "depthStencil", "d7/d3a/struct_amuse_1_1_shader_set.html#a90a04ef6c06db53b8ec8d8590bee4f07", null ],
-      [ "inputLayout", "d7/d3a/struct_amuse_1_1_shader_set.html#ac8d26a55a9f15629c5e9ff7f9846cc52", null ],
-      [ "ps", "d7/d3a/struct_amuse_1_1_shader_set.html#ab74349623da7fce5f30adee93dc428ee", null ],
-      [ "quality", "d7/d3a/struct_amuse_1_1_shader_set.html#a09ed5af9fe6a227b174322e4cede53de", null ],
-      [ "rasterizer", "d7/d3a/struct_amuse_1_1_shader_set.html#a532c0355f3fa35c8894c894b9085369f", null ],
-      [ "sample", "d7/d3a/struct_amuse_1_1_shader_set.html#a2e8eb31ffe21e9b76aaf8f67c897c61f", null ],
-      [ "vs", "d7/d3a/struct_amuse_1_1_shader_set.html#af693771c454c09c202f558a85dbbd51a", null ]
-    ] ],
-    [ "MaterialPass", "d5/d52/struct_amuse_1_1_material_pass.html", [
-      [ "qualities", "d5/d52/struct_amuse_1_1_material_pass.html#a378092d2ac9626617279030ef36f3682", null ]
+    [ "MaterialShaderPass", "dd/d2b/struct_amuse_1_1_material_shader_pass.html", [
+      [ "blend", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a8403e75faecda5523014a600e6e3c5b8", null ],
+      [ "colors", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#aea84a0bc5e5cae87cb161d9992b29a9a", null ],
+      [ "cs", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a351693c323a830454a92f190f16b03a6", null ],
+      [ "depth", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#ad53ed8bf2e2311361591640352019b4f", null ],
+      [ "depthStencil", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a90a04ef6c06db53b8ec8d8590bee4f07", null ],
+      [ "layout", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a5fc4e47c8de9e4f40136d75ef4a56e4d", null ],
+      [ "ms", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a1c954847ecfdc2e957b65b5eca2c2294", null ],
+      [ "name", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a9a2326f35466e54c36c070829245c557", null ],
+      [ "ps", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#ab74349623da7fce5f30adee93dc428ee", null ],
+      [ "rasterizer", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a532c0355f3fa35c8894c894b9085369f", null ],
+      [ "sample", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#a2e8eb31ffe21e9b76aaf8f67c897c61f", null ],
+      [ "vs", "dd/d2b/struct_amuse_1_1_material_shader_pass.html#af693771c454c09c202f558a85dbbd51a", null ]
     ] ],
     [ "MaterialShaderDesc", "d2/d56/struct_amuse_1_1_material_shader_desc.html", [
       [ "buffers", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a151d63d8dd6849099d5d9219c6284fa8", null ],
       [ "integers", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a5f256a1339a4ffa314190096257584da", null ],
       [ "matrices", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a50f26c267afd7f85e5338e9d87518c0d", null ],
       [ "name", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a9a2326f35466e54c36c070829245c557", null ],
-      [ "passes", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a702c3ff635bbc483d27487074860505f", null ],
+      [ "passes", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a2e7bada0e2ab28444b24a2fb3822798e", null ],
       [ "scalars", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a74f781d8a3a6516d8bc7cfb30db19b25", null ],
       [ "textures", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a3603ffce626f73f449d4de210d5ccf93", null ],
       [ "vectors", "d2/d56/struct_amuse_1_1_material_shader_desc.html#a54a93a3fba523f801c036cbe39eab56e", null ]
@@ -179,10 +177,9 @@ var group___amuse_r_p_i =
       [ "view", "d4/da3/struct_amuse_1_1_material_properties_set_desc.html#ab9dbb29d875496c3de40d92d609fa342", null ]
     ] ],
     [ "MaterialShader", "d4/d01/class_amuse_1_1_material_shader.html", [
-      [ "calcQualityIndex", "d4/d01/class_amuse_1_1_material_shader.html#ad9575e034745920530644914ba1c2a3a", null ],
       [ "getBlockDesc", "d4/d01/class_amuse_1_1_material_shader.html#a35146de3dcd811b5857e221d14e5d994", null ],
       [ "getDesc", "d4/d01/class_amuse_1_1_material_shader.html#a3224a6ad98463484f20308c49e3f02df", null ],
-      [ "getPipeline", "d4/d01/class_amuse_1_1_material_shader.html#a1375034db983c59f8c4de69f70ca5859", null ],
+      [ "getPipeline", "d4/d01/class_amuse_1_1_material_shader.html#aebc570223684e15de4ce78fb89a05973", null ],
       [ "getRootSignature", "d4/d01/class_amuse_1_1_material_shader.html#aeca7f9a538b413ac1c13d7a9221d6993", null ],
       [ "prepare", "d4/d01/class_amuse_1_1_material_shader.html#aec6ee2909ec45d147d8fcdf37833bfeb", null ]
     ] ],
@@ -220,10 +217,11 @@ var group___amuse_r_p_i =
       [ "slot", "db/db6/struct_amuse_1_1_material_value_property_desc.html#a98a603ece48ace7327865e791c8c16a6", null ],
       [ "type", "db/db6/struct_amuse_1_1_material_value_property_desc.html#a284ea6049d2b021cb6850b0be2e00ddd", null ]
     ] ],
-    [ "MeshLodBuffer", "d4/d49/struct_amuse_1_1_mesh_lod_buffer.html", [
-      [ "indices", "d4/d49/struct_amuse_1_1_mesh_lod_buffer.html#ac214cf4f3d1ee25d30a19c278696fac5", null ],
-      [ "layout", "d4/d49/struct_amuse_1_1_mesh_lod_buffer.html#acfa83ac675792d636f00d1f09157ec25", null ],
-      [ "vertices", "d4/d49/struct_amuse_1_1_mesh_lod_buffer.html#a074bb4aac62b3d1b8afd2c60e93776f9", null ]
+    [ "MeshSectionDesc", "df/df1/struct_amuse_1_1_mesh_section_desc.html", [
+      [ "baseVertex", "df/df1/struct_amuse_1_1_mesh_section_desc.html#a3bac52f37628540ef1bce92f9ee8b277", null ],
+      [ "indexCount", "df/df1/struct_amuse_1_1_mesh_section_desc.html#af9037d37df001c897a84e1b8a629d351", null ],
+      [ "indexStart", "df/df1/struct_amuse_1_1_mesh_section_desc.html#ac884bead0a0810334297d4e164b51998", null ],
+      [ "material", "df/df1/struct_amuse_1_1_mesh_section_desc.html#ad215d835735acf892cce6a7951b5cf5a", null ]
     ] ],
     [ "MeshLodSource", "d2/df5/struct_amuse_1_1_mesh_lod_source.html", [
       [ "binormals", "d2/df5/struct_amuse_1_1_mesh_lod_source.html#ae730d724e24877302f2da3365674a7d4", null ],
@@ -241,18 +239,49 @@ var group___amuse_r_p_i =
       [ "material", "d2/dde/struct_amuse_1_1_mesh_section.html#ad215d835735acf892cce6a7951b5cf5a", null ]
     ] ],
     [ "MeshLod", "d1/d5a/struct_amuse_1_1_mesh_lod.html", [
-      [ "bKeepSource", "d1/d5a/struct_amuse_1_1_mesh_lod.html#a520d714ceaeed9625e327690003b6e94", null ],
-      [ "bounds", "d1/d5a/struct_amuse_1_1_mesh_lod.html#a024318f4225ee6bedb20b7f865205d34", null ],
-      [ "buffer", "d1/d5a/struct_amuse_1_1_mesh_lod.html#afa691d14a19f40e68b608cc6dda8cdfd", null ],
+      [ "bounds", "d1/d5a/struct_amuse_1_1_mesh_lod.html#a027a2fd16f32c0cb588b44d5d1edc25b", null ],
+      [ "indices", "d1/d5a/struct_amuse_1_1_mesh_lod.html#af7c793600a3431a2d300f6030cd2cc14", null ],
+      [ "layout", "d1/d5a/struct_amuse_1_1_mesh_lod.html#acfa83ac675792d636f00d1f09157ec25", null ],
       [ "sections", "d1/d5a/struct_amuse_1_1_mesh_lod.html#ad269e6449801927975ab8ee6dd39ba59", null ],
-      [ "source", "d1/d5a/struct_amuse_1_1_mesh_lod.html#a8e095b495ec4f728a24c4b5a2d47ac80", null ]
+      [ "source", "d1/d5a/struct_amuse_1_1_mesh_lod.html#aa8537d9cfc49c13fc2535fae7607acdb", null ],
+      [ "vertices", "d1/d5a/struct_amuse_1_1_mesh_lod.html#adc558fd18d0cc101ef20d40370c7c448", null ]
     ] ],
-    [ "Mesh", "d3/d95/class_amuse_1_1_mesh.html", [
-      [ "apply", "d3/d95/class_amuse_1_1_mesh.html#a95067243b72a23863ec07c821797455c", null ],
-      [ "clearSources", "d3/d95/class_amuse_1_1_mesh.html#a5518ded6c5d539cb2a57cf107be4b9b3", null ],
-      [ "bounds", "d3/d95/class_amuse_1_1_mesh.html#a024318f4225ee6bedb20b7f865205d34", null ],
-      [ "lods", "d3/d95/class_amuse_1_1_mesh.html#a2b425504073618ef7e657596523121d9", null ],
-      [ "materials", "d3/d95/class_amuse_1_1_mesh.html#a74d97f5d461ee22248a136cd641dd99d", null ]
+    [ "Mesh", "d3/d95/class_amuse_1_1_mesh.html", null ],
+    [ "MeshLodBuilder", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html", [
+      [ "binormals", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ae730d724e24877302f2da3365674a7d4", null ],
+      [ "bounds", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#a027a2fd16f32c0cb588b44d5d1edc25b", null ],
+      [ "colors", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#a90506f363bce3ff4dc553c91a7354138", null ],
+      [ "indices", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#a37b08b66d3a92078ac242251822cc790", null ],
+      [ "layout", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#acfa83ac675792d636f00d1f09157ec25", null ],
+      [ "normals", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ae24c1e43ded32c17bb0ac78c7505ec56", null ],
+      [ "packed", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ae2efc219378c08490d0fd3c7877633cb", null ],
+      [ "positions", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ad14fdb62ea6231571b4e4d703e22340e", null ],
+      [ "sections", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ad269e6449801927975ab8ee6dd39ba59", null ],
+      [ "tangents", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ab18fe6a7a0270cdfe982461f15c8b837", null ],
+      [ "uvs", "d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ae83afffbbba8d2a5714313f1124ff514", null ]
+    ] ],
+    [ "MeshBuilder", "d3/d51/struct_amuse_1_1_mesh_builder.html", [
+      [ "build", "d3/d51/struct_amuse_1_1_mesh_builder.html#a5fb63e2ddb5524f28e87ce37bbaabad1", null ],
+      [ "bounds", "d3/d51/struct_amuse_1_1_mesh_builder.html#a027a2fd16f32c0cb588b44d5d1edc25b", null ],
+      [ "lods", "d3/d51/struct_amuse_1_1_mesh_builder.html#aec3dd948b84f969467701900c4ffbc2d", null ],
+      [ "materials", "d3/d51/struct_amuse_1_1_mesh_builder.html#a74d97f5d461ee22248a136cd641dd99d", null ],
+      [ "name", "d3/d51/struct_amuse_1_1_mesh_builder.html#a9a2326f35466e54c36c070829245c557", null ]
+    ] ],
+    [ "MeshBuffer", "d3/d6b/struct_amuse_1_1_mesh_buffer.html", [
+      [ "size", "d3/d6b/struct_amuse_1_1_mesh_buffer.html#a5ed6a33517b5da4581aa464a62c8536a", null ],
+      [ "start", "d3/d6b/struct_amuse_1_1_mesh_buffer.html#ab172e7d7e98bb14588d5773466c01f8e", null ]
+    ] ],
+    [ "MeshBufferAllocator", "d7/db7/class_amuse_1_1_mesh_buffer_allocator.html", [
+      [ "MeshBufferAllocator", "d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#af11464def3a8be744d9d8d4a6eb49575", null ],
+      [ "allocate", "d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a0de30e9ae6d6fe8d9b5ca7f065102875", null ],
+      [ "deallocate", "d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a6d668e37e63c5adabcde87757a173162", null ],
+      [ "getBuffer", "d7/db7/class_amuse_1_1_mesh_buffer_allocator.html#a1692feb5f344173944c891241a13a74b", null ]
+    ] ],
+    [ "MeshPool", "de/d80/class_amuse_1_1_mesh_pool.html", [
+      [ "MeshPool", "de/d80/class_amuse_1_1_mesh_pool.html#a611b7211da77d9cdd3a1f4eddb1bea5c", null ],
+      [ "~MeshPool", "de/d80/class_amuse_1_1_mesh_pool.html#abd31fddc0a8d853d2d23848a63977e6a", null ],
+      [ "indices", "de/d80/class_amuse_1_1_mesh_pool.html#a67f4681d310decb6f0eb8d6f6988322f", null ],
+      [ "vertices", "de/d80/class_amuse_1_1_mesh_pool.html#a4120d72f2c31e52e7e2e6006e6bdf29c", null ]
     ] ],
     [ "CameraRenderFeature", "da/d67/class_amuse_1_1_camera_render_feature.html", [
       [ "CameraRenderFeature", "da/d67/class_amuse_1_1_camera_render_feature.html#a54d8efd49681cb640863cee691925441", null ],
@@ -316,11 +345,11 @@ var group___amuse_r_p_i =
     ] ],
     [ "MaterialRenderFeature", "d1/da5/class_amuse_1_1_material_render_feature.html", [
       [ "MaterialRenderFeature", "d1/da5/class_amuse_1_1_material_render_feature.html#a8e8036e95ee9cefaed0149ac0196c583", null ],
-      [ "addDrawPackets", "d1/da5/class_amuse_1_1_material_render_feature.html#af2a32c0316aa50efccfedc35bf4bafc3", null ],
-      [ "AMUSE_RTTI", "d1/da5/class_amuse_1_1_material_render_feature.html#ae7f224536f490bb9b8c0a2439e6784e2", null ],
-      [ "cleanup", "d1/da5/class_amuse_1_1_material_render_feature.html#aabb9364b49a6b62b23713f9e7ebc3777", null ],
+      [ "addDrawPackets", "d1/da5/class_amuse_1_1_material_render_feature_af2a32c0316aa50efccfedc35bf4bafc3.html#af2a32c0316aa50efccfedc35bf4bafc3", null ],
+      [ "cleanup", "d1/da5/class_amuse_1_1_material_render_feature.html#a4db3c95afb1c5f414163f7e520196d7b", null ],
       [ "getSceneBlock", "d1/da5/class_amuse_1_1_material_render_feature.html#a9379654011a8002615a5a0b8324888f4", null ],
-      [ "render", "d1/da5/class_amuse_1_1_material_render_feature.html#abdc2dd76c422d6e861641d24dd9c28e8", null ]
+      [ "render", "d1/da5/class_amuse_1_1_material_render_feature_a5dac5826e2e0d4bec0ae70b678b0acfb.html#a5dac5826e2e0d4bec0ae70b678b0acfb", null ],
+      [ "AMUSE_RTTI2", "d1/da5/class_amuse_1_1_material_render_feature.html#af008e001cc3691e04cf8b42454f6e7ca", null ]
     ] ],
     [ "SparseUploadBuffer&lt; T &gt;", "d3/d37/class_amuse_1_1_sparse_upload_buffer.html", [
       [ "Handle", "d8/d21/class_amuse_1_1_sparse_upload_buffer_1_1_handle.html", [
@@ -346,18 +375,16 @@ var group___amuse_r_p_i =
       [ "uindex", "d4/d57/struct_amuse_1_1_mesh_proxy.html#a9a11ccb566725925539512f5abdecc79", null ]
     ] ],
     [ "MeshRenderFeature", "d0/d90/class_amuse_1_1_mesh_render_feature.html", [
-      [ "UpdateContext", "d0/d7f/struct_amuse_1_1_mesh_render_feature_1_1_update_context.html", [
-        [ "scene", "d0/d7f/struct_amuse_1_1_mesh_render_feature_1_1_update_context.html#af4b01ef530e8f875d95e12afc67f1fb1", null ],
-        [ "views", "d0/d7f/struct_amuse_1_1_mesh_render_feature_1_1_update_context.html#a2aff983fddf97dbd97e67275f68673ea", null ]
-      ] ],
       [ "MeshCommandType", "db/db7/group___amuse_r_p_i.html#ga8741375d30175cb44a9f774440fecf15", null ],
       [ "MeshRenderFeature", "d0/d90/class_amuse_1_1_mesh_render_feature.html#ab2889d21005c86677ba4b69f48c95b33", null ],
       [ "addMesh", "d0/d90/class_amuse_1_1_mesh_render_feature.html#a99c182b3697935d0f42400e37e9556d3", null ],
-      [ "AMUSE_RTTI", "d0/d90/class_amuse_1_1_mesh_render_feature.html#ae7f224536f490bb9b8c0a2439e6784e2", null ],
-      [ "update", "d0/d90/class_amuse_1_1_mesh_render_feature.html#ae25fc2235962e2c628db9104472674b8", null ]
+      [ "update", "d0/d90/class_amuse_1_1_mesh_render_feature_ae25fc2235962e2c628db9104472674b8.html#ae25fc2235962e2c628db9104472674b8", null ],
+      [ "updateTransform", "d0/d90/class_amuse_1_1_mesh_render_feature.html#a2e30caed9040b1c3829b61a8ddca99ca", null ],
+      [ "AMUSE_RTTI2", "d0/d90/class_amuse_1_1_mesh_render_feature.html#af008e001cc3691e04cf8b42454f6e7ca", null ]
     ] ],
     [ "MeshRenderFeature::MeshCommand", "d7/d61/struct_amuse_1_1_mesh_render_feature_1_1_mesh_command.html", [
       [ "bounds", "d7/d61/struct_amuse_1_1_mesh_render_feature_1_1_mesh_command.html#a024318f4225ee6bedb20b7f865205d34", null ],
+      [ "matrices", "d7/d61/struct_amuse_1_1_mesh_render_feature_1_1_mesh_command.html#adc392452dc92a8e3942051835ca71411", null ],
       [ "matrix", "d7/d61/struct_amuse_1_1_mesh_render_feature_1_1_mesh_command.html#a7814aac028b9f4cf5548d4658015f62a", null ],
       [ "proxy", "d7/d61/struct_amuse_1_1_mesh_render_feature_1_1_mesh_command.html#a0655bc5729f1d96c2f99d806a95aca9f", null ],
       [ "type", "d7/d61/struct_amuse_1_1_mesh_render_feature_1_1_mesh_command.html#a5f9e69269d4ec8b6025a0ab3810d13f4", null ]
@@ -462,19 +489,23 @@ var group___amuse_r_p_i =
       [ "render", "d0/d86/class_amuse_1_1_output_pass.html#a2aa431dcf87f33115442c231f0d88865", null ]
     ] ],
     [ "OutputPass::Output", "d3/d12/struct_amuse_1_1_output_pass_1_1_output.html", null ],
+    [ "DefaultRenderPipeline", "d4/d89/class_amuse_1_1_default_render_pipeline.html", [
+      [ "render", "d4/d89/class_amuse_1_1_default_render_pipeline_aa2f4e22b5b23a9ec4973534b596dfadf.html#aa2f4e22b5b23a9ec4973534b596dfadf", null ],
+      [ "render", "d4/d89/class_amuse_1_1_default_render_pipeline_a1b7876b15fcdde4d54bcbbac237d0b08.html#a1b7876b15fcdde4d54bcbbac237d0b08", null ],
+      [ "setup", "d4/d89/class_amuse_1_1_default_render_pipeline_a038a8bc82692f50ecc803c163792bc6a.html#a038a8bc82692f50ecc803c163792bc6a", null ]
+    ] ],
     [ "ImGuiRenderPipeline", "d4/ddd/class_amuse_1_1_im_gui_render_pipeline.html", [
       [ "render", "d4/ddd/class_amuse_1_1_im_gui_render_pipeline_a1b7876b15fcdde4d54bcbbac237d0b08.html#a1b7876b15fcdde4d54bcbbac237d0b08", null ],
       [ "setup", "d4/ddd/class_amuse_1_1_im_gui_render_pipeline_a038a8bc82692f50ecc803c163792bc6a.html#a038a8bc82692f50ecc803c163792bc6a", null ]
     ] ],
-    [ "UniversalRenderPipeline", "d8/d38/class_amuse_1_1_universal_render_pipeline.html", [
-      [ "render", "d8/d38/class_amuse_1_1_universal_render_pipeline_aa2f4e22b5b23a9ec4973534b596dfadf.html#aa2f4e22b5b23a9ec4973534b596dfadf", null ],
-      [ "render", "d8/d38/class_amuse_1_1_universal_render_pipeline_a1b7876b15fcdde4d54bcbbac237d0b08.html#a1b7876b15fcdde4d54bcbbac237d0b08", null ],
-      [ "setup", "d8/d38/class_amuse_1_1_universal_render_pipeline_a038a8bc82692f50ecc803c163792bc6a.html#a038a8bc82692f50ecc803c163792bc6a", null ]
-    ] ],
     [ "RenderFeature", "df/de6/class_amuse_1_1_render_feature.html", [
+      [ "UpdateContext", "db/d44/struct_amuse_1_1_render_feature_1_1_update_context.html", [
+        [ "scene", "db/d44/struct_amuse_1_1_render_feature_1_1_update_context.html#af4b01ef530e8f875d95e12afc67f1fb1", null ],
+        [ "views", "db/d44/struct_amuse_1_1_render_feature_1_1_update_context.html#a2aff983fddf97dbd97e67275f68673ea", null ]
+      ] ],
       [ "~RenderFeature", "df/de6/class_amuse_1_1_render_feature.html#a699823410a5784fb013c1d2991eacb0c", null ],
       [ "AMUSE_RTTI", "df/de6/class_amuse_1_1_render_feature.html#ae7f224536f490bb9b8c0a2439e6784e2", null ],
-      [ "render", "df/de6/class_amuse_1_1_render_feature.html#a58dd303afa072aae41c91998de0a943e", null ]
+      [ "update", "df/de6/class_amuse_1_1_render_feature_a8cec4f77da58da5fda966771e89cf433.html#a8cec4f77da58da5fda966771e89cf433", null ]
     ] ],
     [ "RenderPass", "d0/d61/class_amuse_1_1_render_pass.html", [
       [ "~RenderPass", "d0/d61/class_amuse_1_1_render_pass.html#afaabb677a6f217d7879554554e53f876", null ]
@@ -521,6 +552,5 @@ var group___amuse_r_p_i =
       [ "getScene", "d2/df2/class_amuse_1_1_render_view.html#a530adae463a9115889d1bf2f248a3c2f", null ]
     ] ],
     [ "FGResourceType", "db/db7/group___amuse_r_p_i.html#ga5f4e50fa3321f68dc9d3dcba85ee4060", null ],
-    [ "MeshRenderFeature::MeshCommandType", "db/db7/group___amuse_r_p_i.html#ga8741375d30175cb44a9f774440fecf15", null ],
-    [ "VertexLayoutId", "db/db7/group___amuse_r_p_i.html#ga0b9818fa7e1385f219224e19c3e95a71", null ]
+    [ "MeshRenderFeature::MeshCommandType", "db/db7/group___amuse_r_p_i.html#ga8741375d30175cb44a9f774440fecf15", null ]
 ];

@@ -7,5 +7,5 @@ var searchData=
   ['up_4',['Up',['../d1/d1d/struct_amuse_1_1_int_vec2.html#a9c409bc3914acc57fe8be4a2c9429a2d',1,'Amuse::IntVec2::Up'],['../d8/df4/struct_amuse_1_1_int_vec3.html#a5c1ac00c728e80511da26a95eef79b52',1,'Amuse::IntVec3::Up'],['../d3/d51/struct_amuse_1_1_vec2.html#a102c5bc29385b47f18fdc26d144a2cf0',1,'Amuse::Vec2::Up'],['../d0/dcc/struct_amuse_1_1_vec3.html#a4b61c3f54d0052ce8a1fe503ae89ec7c',1,'Amuse::Vec3::Up']]],
   ['usekeyboard_5',['useKeyboard',['../d8/d6f/struct_amuse_1_1_input_config.html#a3a2acf817ae45c747d82a03339b4acda',1,'Amuse::InputConfig']]],
   ['usemouse_6',['useMouse',['../d8/d6f/struct_amuse_1_1_input_config.html#a37e4777e5c40bc79f3350a58b5b9e82b',1,'Amuse::InputConfig']]],
-  ['uvs_7',['uvs',['../d2/df5/struct_amuse_1_1_mesh_lod_source.html#ae83afffbbba8d2a5714313f1124ff514',1,'Amuse::MeshLodSource']]]
+  ['uvs_7',['uvs',['../d2/df5/struct_amuse_1_1_mesh_lod_source.html#ae83afffbbba8d2a5714313f1124ff514',1,'Amuse::MeshLodSource::uvs'],['../d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ae83afffbbba8d2a5714313f1124ff514',1,'Amuse::MeshLodBuilder::uvs']]]
 ];

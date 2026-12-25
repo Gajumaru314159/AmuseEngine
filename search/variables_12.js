@@ -2,7 +2,7 @@ var searchData=
 [
   ['table_0',['table',['../df/d16/struct_amuse_1_1_set_descriptor_table_param.html#a7d07d1aa4d6fb0c51438d6e914d99ab7',1,'Amuse::SetDescriptorTableParam']]],
   ['tags_1',['tags',['../d1/d70/struct_amuse_1_1_tag_info.html#a9d5ca66d47c6ee4ec23403131872a053',1,'Amuse::TagInfo']]],
-  ['tangents_2',['tangents',['../d2/df5/struct_amuse_1_1_mesh_lod_source.html#ab18fe6a7a0270cdfe982461f15c8b837',1,'Amuse::MeshLodSource']]],
+  ['tangents_2',['tangents',['../d2/df5/struct_amuse_1_1_mesh_lod_source.html#ab18fe6a7a0270cdfe982461f15c8b837',1,'Amuse::MeshLodSource::tangents'],['../d5/d4c/struct_amuse_1_1_mesh_lod_builder.html#ab18fe6a7a0270cdfe982461f15c8b837',1,'Amuse::MeshLodBuilder::tangents']]],
   ['target_3',['target',['../de/dd2/struct_amuse_1_1_buffer_copy_region.html#ab5287b09c3f77e15e4f560166d9ee230',1,'Amuse::BufferCopyRegion::target'],['../d8/dfc/struct_amuse_1_1_texture_copy_region.html#a6cc9df31182f5968a3300811b42b8a60',1,'Amuse::TextureCopyRegion::target']]],
   ['targetoffset_4',['targetOffset',['../de/dd2/struct_amuse_1_1_buffer_copy_region.html#ab089f8311541ebb3d14c6153e0840e58',1,'Amuse::BufferCopyRegion']]],
   ['targetorigin_5',['targetOrigin',['../d8/dfc/struct_amuse_1_1_texture_copy_region.html#a2ee1df5600d5f2e2f172602f81dface0',1,'Amuse::TextureCopyRegion']]],
