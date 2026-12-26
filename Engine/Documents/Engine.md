@@ -1,9 +1,7 @@
 ```cpp
 void main() {
-    // 起動方法
     Engine engine;
     engine.plugins.add<SamplePlugin>();
-
     return engine.run();
 }
 
@@ -11,18 +9,18 @@ void sample(Engine& engine) {
 
     // World作成とアクセス
     WorldId wid = engine.worlds.create();
-    World* pworld = engine.worlds.get(wid);
     World& world = engine.worlds[wid];
+    if(World* world = engine.worlds.find(wid)) {}
 
-    // World
+    // Worldイテレート
     for(auto& world: engine.worlds) {
-        world.name;
+        world.get<WorldInfo>().name;
     }
 
     // Entity
-    auto [entity,comp0,comp1] = world.spawn(
-        Component0{},
-        Component1{}
+    auto entity = world.spawn(
+        Component0{ .value = 1 },
+        Component1{ .value = 2 }
     );
     entity.get<Component0>();
     entity.remove<Component0>();
@@ -31,7 +29,7 @@ void sample(Engine& engine) {
 
     // ECS
     for(auto [entity,transform] : world.view<Entity,Transform>()) {
-        // Entityは64bit整数で上位16bitはWorldId、下位48bitはEntityId、つまりWorldを参照できる
+        // Entityは64bit整数で上位16bitはWorldId、中位8bitはバージョン、下位40bitはEntityId、つまりWorldを参照できる
         entity.world();
 
         // Worldを参照できるのでComponentの参照もできる
@@ -112,7 +110,7 @@ struct World {
     void set(TArgs... args);
     // エンティティ
     template<class... TComponents>
-    auto spawn(TCompoennts...) -> Tuple<Entity,TComponents&...>;
+    auto spawn(TCompoennts...) -> Entity;
     bool destroy(Entity);
     // コンポーネント
     template<class TComponent> auto get(Entity) -> TComponent&;
