@@ -1,4 +1,7 @@
 ```cpp
+using World  = flecs::world;
+using Entity = flecs::entity;
+
 void main() {
     Engine engine;
     engine.plugins.add<SamplePlugin>();
@@ -38,53 +41,22 @@ void sample(Engine& engine) {
     }
 
     // System
-    for(auto& system : engine.systems) {
-        if(system.scope == SystemScope::Engine) {
-            system.invoke(engine);
-        }
-        if(system.world == SystemScope::World) {
-            for(auto& world : engineworlds) {
-                system.invoke(world);
-            }
-        }
+    for(auto& world : engine.worlds) {
+        world.progress();
     }
-
 
 }
 
 
 
-class SystemSet {
-public:
-    template<class TSystem>
-    auto add(StringView name,TSystem);
-
-    void update(Engine& engine,const Vector<SystemPahse>& phases) {
-        for(auto phase : phases) {
-            for(auto& system : m_systems[phase]) {
-                if(system.scope == SystemScope::Engine) {
-                    system.invoke(engine);
-                }
-                if(system.scope == SystemScope::World) {
-                    for(auto& world : worlds) {
-                        system.invoke(world);
-                    }
-                }
-            }
-        }
-    }
-private:
-    using ScopeMap = Map<SystemPhase,System>;
-    ScopeMap m_systems;
-};
-
-
 struct Engine {
-    using is_system_scope = void;
 
     void run() {
         while(true) {
-            systems.update(*this);
+            for(auto& world : worlds) {
+                world.progress();
+                // extract?
+            }
         }
     }
 
@@ -96,11 +68,9 @@ struct Engine {
     void set(TArgs... args);
 
     PluginSet   plugins;
-    SystemSet   systems;
     WorldSet    worlds;
 };
 struct World {
-    using is_system_scope = void;
     const Entity self;
 
     // リソース(selfに登録される)
@@ -117,7 +87,23 @@ struct World {
     template<class TComponent> void add(Entity) -> TComponent&;
     template<class TComponent> void remove(Entity);
 };
+class WorldSet {
+public:
+    WorldId create() {
+        auto& world = m_worlds.emplace_back();
+        
+        // 共通セットアップ
+        auto Update = world.entity().add(flecs::Phase);
 
+        // システム登録
+        for(auto& plugin:m_engine.plugins) {
+            plugin->setup(world);
+        }
+    }
+private:
+    Engine& m_engine;
+    Map<WorldId,World> m_worlds;
+};
 
 // Pluginはシステム登録を請け負う
 // システムは異なるスコープで登録される
@@ -127,29 +113,71 @@ public:
     virtual void setup(Engine& engine) {}
     virtual void setup(World& world) {
         LOG_INFO(LogPlugin,"Worldが追加されました");
+        world.system("Sample Engine",UpdateSampleEngine).when(TP_PreUpdate);
     }
+};
+class PluginSet {
+public:
+    template<class T>
+    void add() {
+        m_plugins[Type::Get<T>()] = std::make_unique<T>();
+        // 起動中の更新であればWorldに対する再setupが必要
+    }
+private:
+    Engine& m_engine;
+    Map<Type,UPtr<Plugin>> m_plugins:
 };
 
 
 // 第一引数がSystemスコープ(Engine)
-void UpdateSampleEngine(Engine& engine,EngineTimeManagr& etm) {
+void UpdateEngineTime(EngineTime& engineTime) {
     auto now = Time::Now();
-    etm.deltaTime = now - etm.time;
-    etm.time = now;
+    engineTime.deltaTime = now - engineTime.time;
+    engineTime.time = now;
 }
-void UpdateSampleWorld(World& world,EngineTimeManger& etm) {
-    auto wtm = world.get<WorldTimeManager>();
-    wtm.time += etm.deltaTime * wtm.timeScale;
+void UpdateWorldTime(WorldTime& worldTime,const EngineTime& engineTime) {
+    worldTime.time += engineTime.deltaTime * worldTime.timeScale;
 }
-void UpdateSampleEntity(Entity&,const WorldTimeManager& wtm,Transform& transform,const Velocity& velocity) {
+void UpdateVelocity(const WorldTimeManager& wtm,Transform& transform,const Velocity& velocity) {
     transform.position += wtm.deltaTime * velocity;
 }
 class SamplePlugin : public Plugin {
 public:
     void setup(Engine& engine) {
+        // 内部的にreadとwriteを解決
         engine.systems.add("Sample Engine",UpdateSampleEngine).when(TP_PreUpdate);
         engine.systems.add("Sample World" ,UpdateSampleWorld ).when(TP_Update);
         engine.systems.add("Sample Entity",UpdateSampleEntity).when(TP_PostUpdate).parallel();
+    }
+    void setup(World& world) {
+
+        // EngineScopeが指定されたComponentはMainWorldのみで追加可能
+        // MainWorld以外のTaskでは実行されない
+        // リソース異存がなくてもEngine
+        world.component<EngineTime>().add(EngineScope);
+        // WorldScopeが指定されたComponentはflecs::Singleton相当
+        // Worldごとに固有なリソースとなる
+        world.component<WorldTime>().add(WorldScope);
+
+        world.system("Engine Time System",UpdateWorldTime).kind(TP_BeginUpdate);
+        world.system("World Time System",UpdateWorldTime).kind(TP_BeginUpdate).read<EngineTime>();
+        world.system("Velocity System",UpdateVelocity).kind(TP_Update);
+
+
+        // メイン
+        if(world.has<MainWorldTag>()) {
+            world.system("Sample Engine",UpdateSampleEngine).when(TP_PreUpdate);
+        } 
+        
+        // Viewport SubEditor
+        if(world.has<EditorWorldTag>()) {
+        }
+        
+        // Runtime PIE 
+        if(world.has<RuntimeWorldTag>()) {
+            world.system("Sample World" ,UpdateSampleWorld ).when(TP_Update);
+            world.system("Sample Entity",UpdateSampleEntity).when(TP_PostUpdate).parallel();
+        }
     }
 };
 
